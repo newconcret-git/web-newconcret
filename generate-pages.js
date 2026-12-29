@@ -11,7 +11,7 @@ const CSS = `
   .products-section{padding:2.5rem;background:var(--bk);}
   .grid-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5px;background:var(--st);}
   .grid-wrap.list-view{grid-template-columns:1fr!important;}
-  .pcard{background:var(--dk);display:flex;flex-direction:column;position:relative;overflow:hidden;cursor:none;transition:background .25s;}
+  .pcard{background:var(--dk);display:flex;flex-direction:column;position:relative;overflow:hidden;cursor:pointer;transition:background .25s;}
   .pcard:hover{background:var(--cb);}
   .pcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--r);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ex);z-index:2;}
   .pcard:hover::before{transform:scaleX(1);}
@@ -34,22 +34,22 @@ const CSS = `
   .pcard-feat-label{font-family:var(--fm);font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mi);display:block;margin-bottom:.1rem;}
   .pcard-feat-val{font-family:var(--fd);font-weight:600;font-size:.9rem;color:var(--lt);}
   .pcard-actions{display:flex;gap:.75rem;margin-top:auto;flex-wrap:wrap;}
-  .btn-ver{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font-family:var(--fd);font-weight:700;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:var(--r);padding:.75rem 1.25rem;text-decoration:none;clip-path:polygon(0 0,100% 0,100% 68%,92% 100%,0 100%);position:relative;overflow:hidden;transition:background .2s;border:none;cursor:none;}
+  .btn-ver{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font-family:var(--fd);font-weight:700;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:var(--r);padding:.75rem 1.25rem;text-decoration:none;clip-path:polygon(0 0,100% 0,100% 68%,92% 100%,0 100%);position:relative;overflow:hidden;transition:background .2s;border:none;cursor:pointer;}
   .btn-ver::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);transition:left .45s;}
   .btn-ver:hover::before{left:100%;}
-  .btn-ft{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;font-family:var(--fd);font-weight:600;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--as);background:none;border:1px solid var(--st);padding:.75rem 1rem;text-decoration:none;cursor:none;transition:color .2s,border-color .2s,background .2s;white-space:nowrap;}
+  .btn-ft{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;font-family:var(--fd);font-weight:600;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--as);background:none;border:1px solid var(--st);padding:.75rem 1rem;text-decoration:none;cursor:pointer;transition:color .2s,border-color .2s,background .2s;white-space:nowrap;}
   .btn-ft:hover{color:var(--wh);border-color:var(--as);background:rgba(255,255,255,.04);}
   .modal-bg{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;}
   .modal-bg.open{opacity:1;pointer-events:all;}
   .modal{background:var(--dk);border:1px solid var(--st);width:100%;max-width:900px;position:relative;}
-  .modal-close{position:absolute;top:1.5rem;right:1.5rem;z-index:10;background:none;border:none;color:var(--as);cursor:none;}
+  .modal-close{position:absolute;top:1.5rem;right:1.5rem;z-index:10;background:none;border:none;color:var(--as);cursor:pointer;}
   .modal-close:hover{color:var(--wh);}
   .modal-grid{display:grid;grid-template-columns:1.2fr 1fr;}
   .modal-img{width:100%;height:100%;object-fit:contain;background:#000;padding:2rem;}
   .modal-body{padding:3rem;}
   .reveal{opacity:0;transform:translateY(20px);transition:all .7s var(--ex);}
   .reveal.in{opacity:1;transform:none;}
-  body{cursor:none;}
+  body{}
 `;
 
 /* ──────────────────────────────────────
@@ -189,7 +189,7 @@ render();
 const MODAL = `
 <div class="modal-bg" id="modalBg">
   <div class="modal" id="modal">
-    <button class="modal-close" id="modalClose">
+    <button class="modal-close" id="modalClose" aria-label="Cerrar">
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
     </button>
     <div class="modal-grid">
@@ -935,7 +935,7 @@ ${GTM_HEAD}
 <meta name="description" content="${p.metaDesc}">
 <title>${p.title}</title>
 <link rel="icon" type="image/x-icon" href="${p.root}logos/Favicon.ico">
-<link rel="stylesheet" href="${p.root}assets/css/estilo.css?v=43">
+<link rel="stylesheet" href="${p.root}assets/css/estilo.css?v=44">
 <link rel="stylesheet" href="${p.root}assets/css/nav.css?v=2.0">
 <style>
 ${CSS}
@@ -969,7 +969,7 @@ ${GTM_BODY}
   <span class="filter-label">Filtrar:</span>
   <div class="filter-pills">${p.pills}</div>
   <div class="filter-right">
-    <select class="sort-select" id="sortSelect">
+    <select class="sort-select" id="sortSelect" aria-label="Ordenar productos">
       <option value="default">Ordenar: Destacados</option>
       <option value="az">Nombre A–Z</option>
       <option value="za">Nombre Z–A</option>
@@ -994,7 +994,7 @@ ${GTM_BODY}
 ${MODAL}
 
 <div id="footer-placeholder"></div>
-<script src="${p.root}assets/js/layout.js?v=4.0"><\/script>
+<script src="${p.root}assets/js/layout.js?v=4.1"><\/script>
 <script src="${p.root}assets/data/productos.js?v=3.0"><\/script>
 <script>
 const PAGE_SECCION      = '${p.seccion}';

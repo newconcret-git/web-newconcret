@@ -65,7 +65,7 @@
   <!-- Inline search bar (visible in search-mode) -->
   <div class="nav-search-bar" id="navSearchBar" aria-hidden="true">
     <svg class="nav-sb-icon" width="17" height="17" viewBox="0 0 18 18" fill="none"><circle cx="7.5" cy="7.5" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M11.5 11.5l4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-    <input class="nav-sb-inp" id="ncSearchInput" type="text" placeholder="Buscar productos, categorías, páginas..." autocomplete="off" spellcheck="false">
+    <input class="nav-sb-inp" id="ncSearchInput" type="text" aria-label="Buscar en el sitio" placeholder="Buscar productos, categorías, páginas..." autocomplete="off" spellcheck="false">
     <kbd class="nav-sb-kbd">ESC</kbd>
     <button class="nav-sb-x" id="ncSearchX" aria-label="Cerrar búsqueda" tabindex="-1">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -85,7 +85,7 @@
     <img src="${root}logos/logonewconcret-blanco.png" alt="NewConcret" style="height:24px; width:auto; display:block;">
   </a>
   <div style="display:flex; align-items:center; gap:.5rem;">
-    <a href="https://wa.link/ayeajp" class="nav-wa-mini hide-desktop" style="display:flex; align-items:center; justify-content:center; width:38px; height:38px; background:var(--nc-red); color:#fff; text-decoration:none; clip-path:polygon(0 0,100% 0,100% 70%,85% 100%,0 100%);">
+    <a href="https://wa.link/ayeajp" class="nav-wa-mini hide-desktop" aria-label="Escribir por WhatsApp" style="display:flex; align-items:center; justify-content:center; width:38px; height:38px; background:var(--nc-red); color:#fff; text-decoration:none; clip-path:polygon(0 0,100% 0,100% 70%,85% 100%,0 100%);">
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M9 1.5C4.86 1.5 1.5 4.86 1.5 9c0 1.32.36 2.56.98 3.63L1.5 16.5l3.97-.97A7.47 7.47 0 009 16.5c4.14 0 7.5-3.36 7.5-7.5S13.14 1.5 9 1.5zm0 13.5c-1.13 0-2.2-.3-3.12-.82l-.22-.13-2.36.58.6-2.3-.14-.23A6 6 0 019 3a6 6 0 010 12z" fill="currentColor"></path></svg>
     </a>
     <button class="hamburger hide-desktop" id="ham" aria-label="Menú" aria-expanded="false" aria-controls="mobDrawer" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; width:44px; height:44px; background:none; border:none; cursor:pointer; padding:0; z-index:1010; position:relative;">
@@ -106,7 +106,7 @@
     <div class="mob-header-logo">
       <img src="${root}logos/logonewconcret-blanco.png" alt="NewConcret" style="height:20px; width:auto; display:block;">
     </div>
-    <button class="mob-close" id="mobClose" style="background:none; border:none; color:var(--nc-ash); padding:.5rem;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+    <button class="mob-close" id="mobClose" aria-label="Cerrar menú" style="background:none; border:none; color:var(--nc-ash); padding:.5rem;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
   </div>
 
   <div class="mob-body">
@@ -242,7 +242,7 @@
 <div class="nc-mob-search-ov hide-desktop" id="ncMobSearchOv">
   <div class="nc-mob-search-hd">
     <svg class="nc-mob-sb-icon" width="17" height="17" viewBox="0 0 18 18" fill="none"><circle cx="7.5" cy="7.5" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M11.5 11.5l4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-    <input class="nc-mob-sb-inp" id="ncSearchInputMob" type="text" placeholder="Buscar productos, páginas..." autocomplete="off" spellcheck="false">
+    <input class="nc-mob-sb-inp" id="ncSearchInputMob" type="text" aria-label="Buscar en el sitio" placeholder="Buscar productos, páginas..." autocomplete="off" spellcheck="false">
     <button class="nc-mob-sb-x" id="ncSearchXMob" aria-label="Cerrar búsqueda">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
     </button>

@@ -278,7 +278,6 @@ body {
     background: var(--nc-black);
     color: var(--nc-white);
     overflow-x: hidden;
-    cursor: none;
     position: relative;
     width: 100%;
     -webkit-font-smoothing: antialiased;
@@ -288,11 +287,12 @@ body {
    usa el cursor personalizado: puntero fino + viewport de escritorio. Pisa los
    `cursor: pointer` de botones/.pill/selects de las páginas de catálogo. En
    táctil o ≤900px se restaura el cursor del sistema (media query de abajo). */
-@media (pointer: fine) and (min-width: 901px) {
-    body * { cursor: none !important; }
-}
 
-/* -- CURSOR -- */
+/* -- CURSOR --
+   Se usa siempre el puntero del sistema: el cursor propio (6 px, casi sin contraste
+   en las categorías) se perdía sobre los fondos oscuros. No volver a ocultarlo. */
+#cur, #ring { display: none !important; }
+
 #cur {
     position: fixed;
     left: 0;
@@ -935,7 +935,7 @@ body {
     background: none;
     border: 1px solid var(--nc-steel);
     padding: .35rem .9rem;
-    cursor: none;
+    cursor:pointer;
     transition: all .2s;
 }
 
@@ -959,7 +959,7 @@ body {
     background: var(--nc-dark);
     border: 1px solid var(--nc-steel);
     padding: .35rem .8rem;
-    cursor: none;
+    cursor:pointer;
     outline: none;
     -webkit-appearance: none;
     appearance: none;
@@ -978,7 +978,7 @@ body {
     justify-content: center;
     background: none;
     border: 1px solid var(--nc-steel);
-    cursor: none;
+    cursor:pointer;
     color: var(--nc-ash);
     transition: all .2s;
 }
@@ -1209,7 +1209,7 @@ body {
     color: var(--nc-ash);
     padding: .85rem 1.75rem;
     border-bottom: 2px solid transparent;
-    cursor: none;
+    cursor:pointer;
     transition: color .2s, border-color .2s;
     margin-bottom: -1px;
     background: none;
@@ -1243,7 +1243,7 @@ body {
     flex-direction: column;
     position: relative;
     overflow: hidden;
-    cursor: none;
+    cursor:pointer;
     transition: background .25s;
 }
 
@@ -1450,7 +1450,7 @@ body {
     overflow: hidden;
     transition: background .2s;
     border: none;
-    cursor: none;
+    cursor:pointer;
 }
 
 .btn-ver:hover,
@@ -1474,7 +1474,7 @@ body {
     border: 1px solid var(--nc-steel);
     padding: .75rem 1rem;
     text-decoration: none;
-    cursor: none;
+    cursor:pointer;
     transition: color .2s, border-color .2s, background .2s;
     white-space: nowrap;
 }
@@ -1606,7 +1606,7 @@ body {
     height: 36px;
     background: var(--nc-steel);
     border: none;
-    cursor: none;
+    cursor:pointer;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -3717,3 +3717,34 @@ body {
 .btn-p:hover .glow-white, .nav-cta:hover .glow-white { filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9)); }
 
 
+
+
+/* -- GUÍA TÉCNICA DE CATEGORÍA (scripts/contenido.js) -- */
+.nc-guia { background: var(--nc-dark); border-top: 1px solid var(--nc-steel); padding: 5rem 2.5rem; }
+.nc-guia-in { max-width: 1120px; margin: 0 auto; }
+.nc-guia h2 { font-family: var(--font-d); font-weight: 800; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.05; text-transform: uppercase; color: var(--nc-white); max-width: 22ch; }
+.nc-guia h3 { font-family: var(--font-d); font-weight: 700; font-size: 1.45rem; text-transform: uppercase; color: var(--nc-white); margin: 3rem 0 1.1rem; }
+.nc-guia h4 { font-family: var(--font-b); font-weight: 700; font-size: 1.05rem; color: var(--nc-white); margin-bottom: .45rem; }
+.nc-guia p, .nc-guia li { font-family: var(--font-b); font-size: 1rem; line-height: 1.65; color: var(--nc-light); max-width: 72ch; }
+.nc-guia .nc-guia-res { font-size: 1.12rem; color: var(--nc-white); margin-top: 1.4rem; }
+.nc-guia .nc-guia-nota { font-size: .88rem; color: #A5A5A2; margin-top: .9rem; }
+.nc-guia ol { padding-left: 1.4rem; }
+.nc-guia li + li { margin-top: .5rem; }
+.nc-guia-tw { overflow-x: auto; border: 1px solid var(--nc-steel); }
+.nc-guia table { width: 100%; border-collapse: collapse; font-family: var(--font-b); font-size: .93rem; }
+.nc-guia th, .nc-guia td { text-align: left; vertical-align: top; padding: .8rem 1rem; border-bottom: 1px solid var(--nc-steel); color: var(--nc-light); min-width: 110px; }
+.nc-guia thead th { color: var(--nc-white); background: var(--nc-carbon); font-weight: 700; }
+.nc-guia tbody th { color: var(--nc-white); font-weight: 700; }
+.nc-guia tbody tr:last-child > * { border-bottom: 0; }
+.nc-guia-faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; }
+.nc-guia-links { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 3rem; }
+.nc-guia-links a { font-family: var(--font-b); font-size: .95rem; color: var(--nc-white); text-decoration: none; border: 1px solid var(--nc-mid); padding: .75rem 1.1rem; }
+.nc-guia-links a:hover { border-color: var(--nc-red-hot); }
+.nc-static-item { background: var(--nc-dark); padding: 1.5rem; color: var(--nc-light); font-family: var(--font-b); }
+.nc-static-item h2 { font-size: 1.1rem; color: var(--nc-white); }
+.nc-static-item a { color: var(--nc-white); }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, .nc-guia-tw:focus-visible { outline: 2px solid var(--nc-white); outline-offset: 3px; }
+@media (max-width: 900px) {
+    .nc-guia { padding: 3.5rem 1.25rem; }
+    .nc-guia-faq { grid-template-columns: 1fr; gap: 1.6rem; }
+}

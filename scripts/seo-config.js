@@ -18,7 +18,10 @@ const ORG = {
   phone:       '+5492342464082',           // E.164
   whatsapp:    'https://wa.me/5492342464082',
   sameAs: [
-    'https://www.instagram.com/newconcret/'
+    'https://www.instagram.com/newconcret/',
+    'https://www.youtube.com/@newconcretArgentina',
+    'https://www.linkedin.com/company/newconcret',
+    'https://tiendanewconcret.com/'
   ],
   address: {
     street:  'Las Cigüeñas 217',
@@ -26,6 +29,7 @@ const ORG = {
     region:  'Buenos Aires',
     country: 'AR'
   },
+  knowsAbout: ['Pulido de pisos de hormigón', 'Construcción de pisos industriales de hormigón', 'Reparación de pisos de hormigón', 'Mantenimiento de pisos de hormigón pulido', 'Densificadores de litio y sodio', 'Pulidoras planetarias', 'Endurecedores superficiales'],
   // Descripción "de entidad": clara, factual, sin marketing inflado. Es lo que
   // una IA lee para entender QUÉ es NewConcret y citarlo con confianza.
   description:

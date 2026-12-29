@@ -1557,7 +1557,7 @@ const productos = [
         "cat_label": "",
         "subcategoria": "",
         "descripcion": "Allanadora a motor Honda para alisar y compactar el hormigón fresco apenas terminado el vertido.",
-        "imagen": "/assets/img/productos/allanadora.webp",
+        "imagen": "/assets/img/productos/Allanadora.webp",
         "storeUrl": "https://tiendanewconcret.com/productos/allanadora/",
         "specs": [
             {
@@ -4793,7 +4793,7 @@ const productos = [
         "subcategoria": "",
         "descripcion": "Aspiradora industrial de tres motores para sólidos y líquidos, con tanque de acero inoxidable de 60 litros.",
         "imagen": "/assets/img/productos/jb3-1784565356385.webp",
-        "storeUrl": "https://tiendanewconcret.com/productos/aspiradora-gala-jb3-7v7t1/",
+        "storeUrl": "https://tiendanewconcret.com/productos/aspiradora-gala-jb3/",
         "specs": [
             {
                 "icono": "◉",
@@ -4859,7 +4859,7 @@ const productos = [
         "subcategoria": "",
         "descripcion": "Fórmula NC (So+Lo+Fi): Concret Sodium, Lock y Finish endurecen, protegen y dan brillo premium a los pisos de hormigón.",
         "imagen": "/assets/img/productos/kit-nc-5l-sfondo-1784565744336.webp",
-        "storeUrl": "https://tiendanewconcret.com/productos/sistema-newconcret/",
+        "storeUrl": "https://tiendanewconcret.com/productos/formula-newconcret/",
         "specs": [
             {
                 "icono": "◉",

@@ -19,7 +19,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <title>Fórmula NC · So+Lo+Fi | Protección | NewConcret</title>
 <meta name="description" content="La Fórmula NC combina Concret Sodium, Lock y Finish: densifica el poro, impermeabiliza y sella el hormigón. Cero polvo, brillo premium y garantía extendida.">
 <link rel="icon" type="image/x-icon" href="../logos/Favicon.ico">
-<link rel="stylesheet" href="../assets/css/estilo.css?v=43">
+<link rel="stylesheet" href="../assets/css/estilo.css?v=44">
 <link rel="stylesheet" href="../assets/css/nav.css?v=2.0">
 <style>
   /* ══════════════════════════════════════════════════════════
@@ -27,8 +27,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
      Usa los tokens de marca (estilo.css). Prefijos s3- y nc- para aislar.
      ══════════════════════════════════════════════════════════ */
 
-  body { background: var(--nc-black); color: var(--nc-white); cursor: none; }
-  .js-loaded body { cursor: none; }
+  body { background: var(--nc-black); color: var(--nc-white); }
+  
   @media (pointer: coarse) { #cur, #ring { display: none; } body { cursor: auto; } }
   #cur, #ring { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 20000; border-radius: 50%; transform: translate(-50%, -50%); transition: opacity 0.3s; }
   #cur { width: 6px; height: 6px; background: var(--nc-red); }
@@ -205,7 +205,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .s3-faq { border-bottom: 1px solid var(--nc-steel); }
   .s3-faq-list { border-top: 1px solid var(--nc-steel); }
   .s3-faq-item { border-bottom: 1px solid var(--nc-steel); }
-  .s3-faq-q { width: 100%; background: none; border: none; cursor: none; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.7rem 0; font-family: var(--font-d); font-weight: 700; text-transform: uppercase; font-size: clamp(1rem, 2vw, 1.3rem); letter-spacing: 0.01em; color: var(--nc-light); transition: color .3s; }
+  .s3-faq-q { width: 100%; background: none; border: none; cursor:pointer; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.7rem 0; font-family: var(--font-d); font-weight: 700; text-transform: uppercase; font-size: clamp(1rem, 2vw, 1.3rem); letter-spacing: 0.01em; color: var(--nc-light); transition: color .3s; }
   .s3-faq-q:hover { color: var(--nc-white); }
   .s3-faq-item.open .s3-faq-q { color: var(--nc-white); }
   .s3-faq-ic { flex-shrink: 0; width: 22px; height: 22px; position: relative; }
@@ -232,7 +232,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
      tracking -0.015em) un escalón más chico. Sin caja: es tipografía, no botón.
      NC en rojo para rimar con el "NC" del titular. */
   .nc-sig { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 0 clamp(0.35rem, 1vw, 0.7rem); margin-top: clamp(1rem, 2vw, 1.5rem); font-family: var(--font-d); font-weight: 900; line-height: 0.86; letter-spacing: -0.015em; }
-  .nc-sig-s { font-size: clamp(2rem, 5.2vw, 3.6rem); color: var(--nc-white); text-decoration: none; cursor: none; transition: color .35s var(--expo), transform .35s var(--expo); }
+  .nc-sig-s { font-size: clamp(2rem, 5.2vw, 3.6rem); color: var(--nc-white); text-decoration: none; cursor:pointer; transition: color .35s var(--expo), transform .35s var(--expo); }
   @media (pointer: coarse) { .nc-sig-s { cursor: pointer; } }
   .nc-sig-s:hover, .nc-sig-s:focus-visible, .nc-sig-s.is-on { color: var(--nc-red-hot); transform: translateY(-3px); outline: none; }
   .nc-sig-op, .nc-sig-eq { font-family: var(--font-d); font-weight: 700; font-size: clamp(1.05rem, 2.5vw, 1.7rem); color: var(--nc-mid); }
@@ -289,7 +289,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
      57.6px del lockup, que sigue siendo el elemento principal del hero. */
   .nc-mol .sym { font-family: 'DINProCond', 'DINPro', sans-serif; font-weight: 900; font-size: 46px; letter-spacing: -0.015em; fill: var(--nc-white); text-anchor: middle; transition: fill .4s var(--expo); }
   .nc-mol .core-lbl { font-family: 'DINProCond', 'DINPro', sans-serif; font-weight: 900; font-size: 36px; letter-spacing: -0.015em; fill: var(--nc-white); text-anchor: middle; }
-  .nc-mol .arm { cursor: none; }
+  .nc-mol .arm { cursor:pointer; }
   @media (pointer: coarse) { .nc-mol .arm { cursor: pointer; } }
   .nc-mol .arm .hit { fill: transparent; stroke: none; }
   .nc-mol .arm.is-on .trace { stroke-dashoffset: 0; }
@@ -307,7 +307,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .nc-op { display: grid; place-items: center; padding: 0 clamp(0.4rem, 1.3vw, 1.1rem); font-family: var(--font-d); font-weight: 700; font-size: clamp(1rem, 1.9vw, 1.5rem); line-height: 1; color: var(--nc-mid); border-left: 1px solid var(--nc-steel); border-right: 1px solid var(--nc-steel); }
   .nc-op.is-eq { color: var(--nc-red-hot); }
 
-  .nc-el { position: relative; display: block; width: 100%; text-align: left; background: transparent; border: 0; padding: clamp(1rem, 2vw, 1.6rem); cursor: none; overflow: hidden; font: inherit; color: inherit; transition: background .5s var(--expo); }
+  .nc-el { position: relative; display: block; width: 100%; text-align: left; background: transparent; border: 0; padding: clamp(1rem, 2vw, 1.6rem); cursor:pointer; overflow: hidden; font: inherit; color: inherit; transition: background .5s var(--expo); }
   @media (pointer: coarse) { .nc-el { cursor: pointer; } }
   .nc-el::before { content: ''; position: absolute; inset: 0 auto auto 0; width: 100%; height: 2px; background: var(--nc-red); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--expo); }
   .nc-el:hover { background: rgba(255,255,255,0.028); }
@@ -554,7 +554,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div id="cur"></div>
 <div id="ring"></div>
 
-<div id="nav-placeholder"></div>
+<div id="nav-placeholder"><!-- nc-menu:start (auto — scripts/contenido.js) -->
+<noscript><nav aria-label="Menú principal"><a href="/">Inicio</a> <a href="/construccion/">Construcción de pisos de hormigón</a> <a href="/pulido/">Pulido de pisos de hormigón</a> <a href="/reparacion/">Reparación de pisos de hormigón</a> <a href="/mantenimiento/">Mantenimiento de pisos</a> <a href="/proteccion/">Fórmula NC</a> <a href="/productos/">Productos</a> <a href="/calculadora/">Calculadora</a> <a href="/capacitacion/">Capacitaciones</a> <a href="/blog/">Blog</a> <a href="/nosotros/">Nosotros</a> <a href="/contacto/">Contacto</a></nav></noscript>
+<!-- nc-menu:end --></div>
 
 <!-- ═══════════ HERO ═══════════ -->
 <section class="s3-hero">
@@ -976,7 +978,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p style="font-family: var(--font-b); font-size: 0.92rem; color: var(--nc-ash); margin: 0;">Descargá la ficha técnica unificada o adquirí el sistema en nuestra tienda oficial.</p>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 0.9rem;">
-        <a href="https://tiendanewconcret.com/productos/sistema-newconcret/" target="_blank" rel="noopener" class="s3-btn s3-btn-primary">
+        <a href="https://tiendanewconcret.com/productos/formula-newconcret/" target="_blank" rel="noopener" class="s3-btn s3-btn-primary">
           Ver en tienda
           <svg viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
         </a>
@@ -1147,7 +1149,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div id="footer-placeholder"></div>
 
-<script src="../assets/js/layout.js?v=4.0"></script>
+<script src="../assets/js/layout.js?v=4.1"></script>
 <script src="../assets/js/main.js?v=3.0"></script>
 <script src="../assets/js/nav.js?v=3.0"></script>
 <script>

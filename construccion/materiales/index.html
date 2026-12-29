@@ -18,13 +18,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Materiales para construcción de pisos de hormigón | Newconcret</title>
 <meta name="description" content="Materiales técnicos para construcción de pisos industriales de hormigón. Fibras, endurecedores, grouting, morteros y barreras hidrófugas para obra nueva.">
-<link rel="stylesheet" href="../../assets/css/estilo.css?v=43">
+<link rel="stylesheet" href="../../assets/css/estilo.css?v=44">
 <link rel="stylesheet" href="../../assets/css/nav.css?v=2.0">
 <style>
   /* ── DESIGN TOKENS ── */
   /* ── GLOBAL ADJS ── */
-  body { background: var(--nc-black); color: var(--nc-white); cursor: none; }
-  .js-loaded body { cursor: none; }
+  body { background: var(--nc-black); color: var(--nc-white); }
+  
   #cur, #ring { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 20000; border-radius: 50%; transform: translate(-50%, -50%); transition: opacity 0.3s; }
   #cur { width: 6px; height: 6px; background: var(--nc-red); }
   #ring { width: 34px; height: 34px; border: 1px solid rgba(255,255,255,0.2); }
@@ -332,170 +332,58 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         {
           "@type": "ListItem",
           "position": 1,
-          "item": {
-            "@type": "Product",
-            "name": "Nylon Negro de 200 micrones",
-            "description": "Film de polietileno negro que actúa como barrera hidrófuga bajo contrapisos y plateas.",
-            "sku": "NYLONNEGRO",
-            "image": "https://newconcret.com/assets/img/productos/nylonnegro.webp",
-            "brand": {
-              "@type": "Brand",
-              "name": "NewConcret"
-            },
-            "offers": {
-              "@type": "Offer",
-              "url": "https://tiendanewconcret.com/productos/nylon-negro/",
-              "availability": "https://schema.org/InStock",
-              "priceCurrency": "ARS",
-              "seller": {
-                "@id": "https://newconcret.com/#organization"
-              }
-            }
-          }
+          "name": "Nylon Negro de 200 micrones",
+          "url": "https://tiendanewconcret.com/productos/nylon-negro/",
+          "image": "https://newconcret.com/assets/img/productos/nylonnegro.webp",
+          "description": "Film de polietileno negro que actúa como barrera hidrófuga bajo contrapisos y plateas."
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "item": {
-            "@type": "Product",
-            "name": "Concret Dur",
-            "description": "Endurecedor superficial no metálico que se aplica sobre hormigón fresco para lograr una capa monolítica antidesgaste.",
-            "sku": "CONCRETDUR",
-            "image": "https://newconcret.com/assets/img/productos/concretdur.webp",
-            "brand": {
-              "@type": "Brand",
-              "name": "NewConcret"
-            },
-            "offers": {
-              "@type": "Offer",
-              "url": "https://tiendanewconcret.com/productos/concret-dur/",
-              "availability": "https://schema.org/InStock",
-              "priceCurrency": "ARS",
-              "seller": {
-                "@id": "https://newconcret.com/#organization"
-              }
-            }
-          }
+          "name": "Concret Dur",
+          "url": "https://tiendanewconcret.com/productos/concret-dur/",
+          "image": "https://newconcret.com/assets/img/productos/concretdur.webp",
+          "description": "Endurecedor superficial no metálico que se aplica sobre hormigón fresco para lograr una capa monolítica antidesgaste."
         },
         {
           "@type": "ListItem",
           "position": 3,
-          "item": {
-            "@type": "Product",
-            "name": "Concret Fix",
-            "description": "Grouting cementicio monocomponente de fraguado rápido para reparaciones estructurales.",
-            "sku": "CONCRETFIX",
-            "image": "https://newconcret.com/assets/img/productos/concretfix.webp",
-            "brand": {
-              "@type": "Brand",
-              "name": "NewConcret"
-            },
-            "offers": {
-              "@type": "Offer",
-              "url": "https://tiendanewconcret.com/productos/concret-fix/",
-              "availability": "https://schema.org/InStock",
-              "priceCurrency": "ARS",
-              "seller": {
-                "@id": "https://newconcret.com/#organization"
-              }
-            }
-          }
+          "name": "Concret Fix",
+          "url": "https://tiendanewconcret.com/productos/concret-fix/",
+          "image": "https://newconcret.com/assets/img/productos/concretfix.webp",
+          "description": "Grouting cementicio monocomponente de fraguado rápido para reparaciones estructurales."
         },
         {
           "@type": "ListItem",
           "position": 4,
-          "item": {
-            "@type": "Product",
-            "name": "Concret MicroStrong",
-            "description": "Mortero cementicio modificado con polímeros para reparar y nivelar hormigón; se pule sin desgranarse.",
-            "sku": "CONCRETMICROSTRONG",
-            "image": "https://newconcret.com/assets/img/productos/concretmicrostrong.webp",
-            "brand": {
-              "@type": "Brand",
-              "name": "NewConcret"
-            },
-            "offers": {
-              "@type": "Offer",
-              "url": "https://tiendanewconcret.com/productos/concret-microstrong/",
-              "availability": "https://schema.org/InStock",
-              "priceCurrency": "ARS",
-              "seller": {
-                "@id": "https://newconcret.com/#organization"
-              }
-            }
-          }
+          "name": "Concret MicroStrong",
+          "url": "https://tiendanewconcret.com/productos/concret-microstrong/",
+          "image": "https://newconcret.com/assets/img/productos/concretmicrostrong.webp",
+          "description": "Mortero cementicio modificado con polímeros para reparar y nivelar hormigón; se pule sin desgranarse."
         },
         {
           "@type": "ListItem",
           "position": 5,
-          "item": {
-            "@type": "Product",
-            "name": "Concret Micro",
-            "description": "Microfibra monofilamento de polipropileno que previene la fisuración plástica del hormigón.",
-            "sku": "CONCRETMICRO",
-            "image": "https://newconcret.com/assets/img/productos/microfibra.webp",
-            "brand": {
-              "@type": "Brand",
-              "name": "NewConcret"
-            },
-            "offers": {
-              "@type": "Offer",
-              "url": "https://tiendanewconcret.com/productos/concret-micro-microfibra/",
-              "availability": "https://schema.org/InStock",
-              "priceCurrency": "ARS",
-              "seller": {
-                "@id": "https://newconcret.com/#organization"
-              }
-            }
-          }
+          "name": "Concret Micro",
+          "url": "https://tiendanewconcret.com/productos/concret-micro-microfibra/",
+          "image": "https://newconcret.com/assets/img/productos/microfibra.webp",
+          "description": "Microfibra monofilamento de polipropileno que previene la fisuración plástica del hormigón."
         },
         {
           "@type": "ListItem",
           "position": 6,
-          "item": {
-            "@type": "Product",
-            "name": "Concret Fibra",
-            "description": "Macrofibra estructural de polipropileno que reemplaza total o parcialmente la malla electrosoldada.",
-            "sku": "CONCRETFIBRA",
-            "image": "https://newconcret.com/assets/img/productos/macrofibra.webp",
-            "brand": {
-              "@type": "Brand",
-              "name": "NewConcret"
-            },
-            "offers": {
-              "@type": "Offer",
-              "url": "https://tiendanewconcret.com/productos/concret-fibra-macrofibra/",
-              "availability": "https://schema.org/InStock",
-              "priceCurrency": "ARS",
-              "seller": {
-                "@id": "https://newconcret.com/#organization"
-              }
-            }
-          }
+          "name": "Concret Fibra",
+          "url": "https://tiendanewconcret.com/productos/concret-fibra-macrofibra/",
+          "image": "https://newconcret.com/assets/img/productos/macrofibra.webp",
+          "description": "Macrofibra estructural de polipropileno que reemplaza total o parcialmente la malla electrosoldada."
         },
         {
           "@type": "ListItem",
           "position": 7,
-          "item": {
-            "@type": "Product",
-            "name": "Sellador Poliuretánico",
-            "description": "Sellador poliuretánico monocomponente y tixotrópico para juntas de dilatación, con elasticidad permanente.",
-            "sku": "SELLADORPOLIURETNICO",
-            "image": "https://newconcret.com/assets/img/productos/sellador-newconcret-1777921719643.webp",
-            "brand": {
-              "@type": "Brand",
-              "name": "NewConcret"
-            },
-            "offers": {
-              "@type": "Offer",
-              "url": "https://tiendanewconcret.com/productos/sellador-poliuretanico/",
-              "availability": "https://schema.org/InStock",
-              "priceCurrency": "ARS",
-              "seller": {
-                "@id": "https://newconcret.com/#organization"
-              }
-            }
-          }
+          "name": "Sellador Poliuretánico",
+          "url": "https://tiendanewconcret.com/productos/sellador-poliuretanico/",
+          "image": "https://newconcret.com/assets/img/productos/sellador-newconcret-1777921719643.webp",
+          "description": "Sellador poliuretánico monocomponente y tixotrópico para juntas de dilatación, con elasticidad permanente."
         }
       ]
     }
@@ -517,7 +405,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div id="cur"></div>
 <div id="ring"></div>
 
-<div id="nav-placeholder"></div>
+<div id="nav-placeholder"><!-- nc-menu:start (auto — scripts/contenido.js) -->
+<noscript><nav aria-label="Menú principal"><a href="/">Inicio</a> <a href="/construccion/">Construcción de pisos de hormigón</a> <a href="/pulido/">Pulido de pisos de hormigón</a> <a href="/reparacion/">Reparación de pisos de hormigón</a> <a href="/mantenimiento/">Mantenimiento de pisos</a> <a href="/proteccion/">Fórmula NC</a> <a href="/productos/">Productos</a> <a href="/calculadora/">Calculadora</a> <a href="/capacitacion/">Capacitaciones</a> <a href="/blog/">Blog</a> <a href="/nosotros/">Nosotros</a> <a href="/contacto/">Contacto</a></nav></noscript>
+<!-- nc-menu:end --></div>
 
 
 <!-- ══ PAGE HEADER ══ -->
@@ -575,7 +465,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <div class="filter-right">
     <span class="filter-label hide-mobile" style="margin-right: -0.5rem;">Ordenar:</span>
-    <select class="sort-select hide-mobile" id="sortSelect">
+    <select class="sort-select hide-mobile" id="sortSelect" aria-label="Ordenar productos">
       <option value="default">Destacados</option>
       <option value="az">A–Z</option>
       <option value="za">Z–A</option>
@@ -599,9 +489,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="prod-count-tx">Mostrando <b id="showing-count">7</b> materiales de construcción</span>
   </div>
 
-  <div class="grid-wrap" id="productGrid">
-    <!-- Cards rendered by JS -->
-  </div>
+  <div class="grid-wrap" id="productGrid"><!-- nc-productos:start (auto — scripts/contenido.js) -->
+<article class="nc-static-item"><h2>Nylon Negro de 200 micrones</h2><p>Film de polietileno negro que actúa como barrera hidrófuga bajo contrapisos y plateas.</p><p>Espesor: 200 micrones. Presentación: 4 × 50 m (~200 m²). Función: Barrera contra humedad ascendente.</p><p><a href="https://tiendanewconcret.com/productos/nylon-negro/">Ver Nylon Negro de 200 micrones en la tienda</a> · <a href="/assets/docs/ficha-tcnica-nylon-negro-1778596573206.pdf">Ficha técnica (PDF)</a></p></article>
+<article class="nc-static-item"><h2>Concret Dur</h2><p>Endurecedor superficial no metálico que se aplica sobre hormigón fresco para lograr una capa monolítica antidesgaste.</p><p>Tipos disponibles: Dur 100 / 200 / 300. Presentación: Bolsas de 25 kg. Aplicación: Sobre hormigón fresco.</p><p><a href="https://tiendanewconcret.com/productos/concret-dur/">Ver Concret Dur en la tienda</a> · <a href="/assets/docs/ficha-tecnica-concret-dur-1778593121150.pdf">Ficha técnica (PDF)</a></p></article>
+<article class="nc-static-item"><h2>Concret Fix</h2><p>Grouting cementicio monocomponente de fraguado rápido para reparaciones estructurales.</p><p>Fraguado: Rápido. Rendimiento: 1,9 kg/L. Presentaciones: Bolsas de 10 y 25 kg.</p><p><a href="https://tiendanewconcret.com/productos/concret-fix/">Ver Concret Fix en la tienda</a> · <a href="/assets/docs/ficha-tecnica-concret-fix-1784316616373.pdf">Ficha técnica (PDF)</a></p></article>
+<article class="nc-static-item"><h2>Concret MicroStrong</h2><p>Mortero cementicio modificado con polímeros para reparar y nivelar hormigón; se pule sin desgranarse.</p><p>Consumo: 1,9–2,1 kg/m² por mm de espesor. Presentación: Bolsa de 10 kg. Ventaja: Pulible sin desgranarse.</p><p><a href="https://tiendanewconcret.com/productos/concret-microstrong/">Ver Concret MicroStrong en la tienda</a> · <a href="/assets/docs/ficha-tcnica-concret-microstrong-1778591010565.pdf">Ficha técnica (PDF)</a></p></article>
+<article class="nc-static-item"><h2>Concret Micro</h2><p>Microfibra monofilamento de polipropileno que previene la fisuración plástica del hormigón.</p><p>Material: Polipropileno 100% virgen. Rendimiento: 0,6 kg por m³. Presentación: Bolsas de 0,6 kg.</p><p><a href="https://tiendanewconcret.com/productos/concret-micro-microfibra/">Ver Concret Micro en la tienda</a> · <a href="/assets/docs/ficha-tecnica-microfibra-1778596553056.pdf">Ficha técnica (PDF)</a></p></article>
+<article class="nc-static-item"><h2>Concret Fibra</h2><p>Macrofibra estructural de polipropileno que reemplaza total o parcialmente la malla electrosoldada.</p><p>Rendimiento: Aprox. 2,5 kg por m³. Presentación: Bolsas de 6 kg. Función: Refuerzo estructural y control de fisuras.</p><p><a href="https://tiendanewconcret.com/productos/concret-fibra-macrofibra/">Ver Concret Fibra en la tienda</a> · <a href="/assets/docs/ficha-tcnica---macrofibra-concret-fibra-1778596584361.pdf">Ficha técnica (PDF)</a></p></article>
+<article class="nc-static-item"><h2>Sellador Poliuretánico</h2><p>Sellador poliuretánico monocomponente y tixotrópico para juntas de dilatación, con elasticidad permanente.</p><p>Presentación: Salchichas de 600 g. Rendimiento: 100 cm³ por metro lineal (junta de 1 cm²). Curado: Película en 24 h, total hasta 7 días.</p><p><a href="https://tiendanewconcret.com/productos/sellador-poliuretanico/">Ver Sellador Poliuretánico en la tienda</a> · <a href="/assets/docs/sellador-poliuretanico-1784565941992.pdf">Ficha técnica (PDF)</a></p></article>
+<!-- nc-productos:end --></div>
 
   </section>
 
@@ -629,7 +525,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- ══ MODAL ══ -->
 <div class="modal-bg" id="modalBg">
   <div class="modal" id="modal">
-    <button class="modal-close" id="modalClose">
+    <button class="modal-close" id="modalClose" aria-label="Cerrar">
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
     </button>
     <div class="modal-grid">
@@ -657,7 +553,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div id="footer-placeholder"></div>
 
-<script src="../../assets/js/layout.js?v=4.0"></script>
+<script src="../../assets/js/layout.js?v=4.1"></script>
 <script src="../../assets/js/main.js"></script>
 <script src="../../assets/js/nav.js"></script>
 

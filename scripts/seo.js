@@ -8,7 +8,7 @@
  *
  * Qué hace:
  *  1. En cada página .html: canonical + OpenGraph + Twitter + JSON-LD por tipo
- *     (Organization/WebSite en home, LocalBusiness en contacto, ItemList+Product
+ *     (Organization/WebSite en home, LocalBusiness en contacto, ItemList
  *      en catálogo, BreadcrumbList en todas, etc.).
  *  2. Arregla <title> faltantes.
  *  3. Genera robots.txt (permite bots de IA), sitemap.xml y llms.txt.
@@ -130,6 +130,7 @@ function organizationNode() {
     logo: { '@type': 'ImageObject', url: ORG.logo },
     image: ORG.logo,
     description: ORG.description,
+    knowsAbout: ORG.knowsAbout,
     email: ORG.email,
     telephone: ORG.phone,
     address: {
@@ -161,28 +162,9 @@ function breadcrumbNode(segs, url) {
   return { '@type': 'BreadcrumbList', itemListElement: items };
 }
 
-function productNode(p) {
-  const node = {
-    '@type': 'Product',
-    name: p.nombre,
-    description: p.descripcion || p.nombre,
-    sku: p.sku || undefined,
-    image: p.imagen ? abs(p.imagen) : undefined,
-    brand: { '@type': 'Brand', name: ORG.name },
-    category: p.cat_label || p.categoria || undefined
-  };
-  if (p.storeUrl) {
-    node.offers = {
-      '@type': 'Offer',
-      url: p.storeUrl,
-      availability: 'https://schema.org/InStock',
-      priceCurrency: 'ARS',
-      seller: { '@id': ORG.id }
-    };
-  }
-  return node;
-}
-
+// Los ítems NO llevan '@type': 'Product': Google exige precio en las ofertas, y esta web no
+// publica precios (los publica la tienda). Un Product sin precio dispara un error crítico en
+// Search Console. No volver a agregarlo salvo que se incluya el precio real.
 function itemListNode(products, name) {
   return {
     '@type': 'ItemList',
@@ -191,7 +173,10 @@ function itemListNode(products, name) {
     itemListElement: products.slice(0, 50).map((p, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      item: productNode(p)
+      name: p.nombre,
+      url: p.storeUrl && !/\.pdf$/i.test(p.storeUrl) ? p.storeUrl : undefined,
+      image: p.imagen ? abs(p.imagen) : undefined,
+      description: p.descripcion || undefined
     }))
   };
 }
@@ -340,13 +325,24 @@ function buildSitemap(pages) {
   })(path.join(ROOT, 'blog'));
 
   const all = [...new Set([...pages, ...blogPages])].sort();
+  // lastmod: se conserva la fecha publicada salvo en las páginas que cambiaron (la fecha del
+  // archivo no sirve: git la pone en "hoy" para todas al clonar o desplegar).
+  const hoy = new Date().toISOString().slice(0, 10);
+  const previas = new Map();
+  try {
+    const xml = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+    for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)) previas.set(m[1], m[2]);
+  } catch { /* primera vez */ }
+  const cambiadas = new Set();
+  try {
+    require('child_process').execFileSync('git', ['diff', '--name-only', 'HEAD'], { cwd: ROOT, encoding: 'utf8' })
+      .split('\n').filter(Boolean).forEach(f => cambiadas.add(f));
+  } catch { /* sin git: quedan las fechas previas */ }
   const urls = all.map(rel => {
     const loc  = canonicalOf(rel);
     const segs = segmentsOf(rel);
     const prio = rel === 'index.html' ? '1.0' : segs.length <= 1 ? '0.8' : segs.length === 2 ? '0.6' : '0.5';
-    let mtime;
-    try { mtime = fs.statSync(path.join(ROOT, rel)).mtime.toISOString().slice(0, 10); }
-    catch { mtime = new Date().toISOString().slice(0, 10); }
+    const mtime = (!cambiadas.has(rel) && previas.get(loc)) || hoy;
     return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${mtime}</lastmod>\n    <priority>${prio}</priority>\n  </url>`;
   });
   return '<?xml version="1.0" encoding="UTF-8"?>\n' +
@@ -379,6 +375,10 @@ function buildLlms(products) {
   L.push('');
   L.push('## Catálogo');
   L.push(`- [Catálogo completo de productos](${DOMAIN}/productos/): ${products.filter(p => p.visible !== false).length} productos de maquinaria, insumos y químicos para pisos de hormigón.`);
+  L.push('');
+  const GUIAS = require('./contenido-categorias');
+  L.push('## Guías para elegir producto');
+  for (const [ruta, g] of Object.entries(GUIAS)) L.push(`- [${g.titulo}](${DOMAIN}/${ruta}/): ${g.resumen}`);
   L.push('');
   L.push('## Páginas principales');
   L.push(`- [Inicio](${DOMAIN}/)`);

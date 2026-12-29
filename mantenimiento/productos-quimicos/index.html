@@ -18,13 +18,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Químicos para Mantenimiento | NewConcret</title>
 <meta name="description" content="Productos químicos especializados para la limpieza, cuidado y protección de pisos de hormigón.">
-<link rel="stylesheet" href="../../assets/css/estilo.css?v=43">
+<link rel="stylesheet" href="../../assets/css/estilo.css?v=44">
 <link rel="stylesheet" href="../../assets/css/nav.css?v=2.0">
 <style>
   /* ── DESIGN TOKENS ── */
   /* ── GLOBAL ADJS ── */
-  body { background: var(--nc-black); color: var(--nc-white); cursor: none; }
-  .js-loaded body { cursor: none; }
+  body { background: var(--nc-black); color: var(--nc-white); }
+  
   #cur, #ring { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 20000; border-radius: 50%; transform: translate(-50%, -50%); transition: opacity 0.3s; }
   #cur { width: 6px; height: 6px; background: var(--nc-red); }
   #ring { width: 34px; height: 34px; border: 1px solid rgba(255,255,255,0.2); }
@@ -332,74 +332,26 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         {
           "@type": "ListItem",
           "position": 1,
-          "item": {
-            "@type": "Product",
-            "name": "Concret Max",
-            "description": "Sellador de alto brillo que forma una micro película resistente sin alterar la textura del piso.",
-            "sku": "CONCRETMAX",
-            "image": "https://newconcret.com/assets/img/productos/max-5l-1778606902219.webp",
-            "brand": {
-              "@type": "Brand",
-              "name": "NewConcret"
-            },
-            "offers": {
-              "@type": "Offer",
-              "url": "https://tiendanewconcret.com/productos/selladores-concret-max/",
-              "availability": "https://schema.org/InStock",
-              "priceCurrency": "ARS",
-              "seller": {
-                "@id": "https://newconcret.com/#organization"
-              }
-            }
-          }
+          "name": "Concret Max",
+          "url": "https://tiendanewconcret.com/productos/selladores-concret-max/",
+          "image": "https://newconcret.com/assets/img/productos/max-5l-1778606902219.webp",
+          "description": "Sellador de alto brillo que forma una micro película resistente sin alterar la textura del piso."
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "item": {
-            "@type": "Product",
-            "name": "Concret Finish",
-            "description": "Sellador acuoso de terminación satinada que realza el color y facilita la limpieza de superficies cementicias.",
-            "sku": "CONCRETFINISH",
-            "image": "https://newconcret.com/assets/img/productos/finish-5l-1778606979003.webp",
-            "brand": {
-              "@type": "Brand",
-              "name": "NewConcret"
-            },
-            "offers": {
-              "@type": "Offer",
-              "url": "https://tiendanewconcret.com/productos/concret-finish/",
-              "availability": "https://schema.org/InStock",
-              "priceCurrency": "ARS",
-              "seller": {
-                "@id": "https://newconcret.com/#organization"
-              }
-            }
-          }
+          "name": "Concret Finish",
+          "url": "https://tiendanewconcret.com/productos/concret-finish/",
+          "image": "https://newconcret.com/assets/img/productos/finish-5l-1778606979003.webp",
+          "description": "Sellador acuoso de terminación satinada que realza el color y facilita la limpieza de superficies cementicias."
         },
         {
           "@type": "ListItem",
           "position": 3,
-          "item": {
-            "@type": "Product",
-            "name": "Concret D",
-            "description": "Desengrasante de doble acción y baja espuma para grasas y aceites en pisos de hormigón.",
-            "sku": "CONCRETD",
-            "image": "https://newconcret.com/assets/img/productos/concret-d-5-1778606889938.webp",
-            "brand": {
-              "@type": "Brand",
-              "name": "NewConcret"
-            },
-            "offers": {
-              "@type": "Offer",
-              "url": "https://tiendanewconcret.com/productos/concret-d/",
-              "availability": "https://schema.org/InStock",
-              "priceCurrency": "ARS",
-              "seller": {
-                "@id": "https://newconcret.com/#organization"
-              }
-            }
-          }
+          "name": "Concret D",
+          "url": "https://tiendanewconcret.com/productos/concret-d/",
+          "image": "https://newconcret.com/assets/img/productos/concret-d-5-1778606889938.webp",
+          "description": "Desengrasante de doble acción y baja espuma para grasas y aceites en pisos de hormigón."
         }
       ]
     }
@@ -421,7 +373,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div id="cur"></div>
 <div id="ring"></div>
 
-<div id="nav-placeholder"></div>
+<div id="nav-placeholder"><!-- nc-menu:start (auto — scripts/contenido.js) -->
+<noscript><nav aria-label="Menú principal"><a href="/">Inicio</a> <a href="/construccion/">Construcción de pisos de hormigón</a> <a href="/pulido/">Pulido de pisos de hormigón</a> <a href="/reparacion/">Reparación de pisos de hormigón</a> <a href="/mantenimiento/">Mantenimiento de pisos</a> <a href="/proteccion/">Fórmula NC</a> <a href="/productos/">Productos</a> <a href="/calculadora/">Calculadora</a> <a href="/capacitacion/">Capacitaciones</a> <a href="/blog/">Blog</a> <a href="/nosotros/">Nosotros</a> <a href="/contacto/">Contacto</a></nav></noscript>
+<!-- nc-menu:end --></div>
 
 
 <!-- ══ PAGE HEADER ══ -->
@@ -468,7 +422,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <div class="filter-right">
     <span class="filter-label hide-mobile" style="margin-right: -0.5rem;">Ordenar:</span>
-    <select class="sort-select hide-mobile" id="sortSelect">
+    <select class="sort-select hide-mobile" id="sortSelect" aria-label="Ordenar productos">
       <option value="default">Destacados</option>
       <option value="az">A–Z</option>
       <option value="za">Z–A</option>
@@ -492,9 +446,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="prod-count-tx">Mostrando <b id="showing-count">7</b> productos de mantenimiento</span>
   </div>
 
-  <div class="grid-wrap" id="productGrid">
-    <!-- Cards rendered by JS -->
-  </div>
+  <div class="grid-wrap" id="productGrid"><!-- nc-productos:start (auto — scripts/contenido.js) -->
+<article class="nc-static-item"><h2>Concret Max</h2><p>Sellador de alto brillo que forma una micro película resistente sin alterar la textura del piso.</p><p>Rendimiento: 10 a 15 m² por litro. Aplicación: Mopa o paño de microfibra. Efecto: Alto brillo sin ceras. Presentación: 5, 10 y 20 litros.</p><p><a href="https://tiendanewconcret.com/productos/selladores-concret-max/">Ver Concret Max en la tienda</a> · <a href="/assets/docs/ficha-tcnica-concret-max-1784567208842.pdf">Ficha técnica (PDF)</a></p></article>
+<article class="nc-static-item"><h2>Concret Finish</h2><p>Sellador acuoso de terminación satinada que realza el color y facilita la limpieza de superficies cementicias.</p><p>Acabado: Satinado realzador del color. Aplicación: Rodillo o pulverizador. Uso: Interior y exterior, tránsito medio. Presentación: 5, 10 y 20 litros.</p><p><a href="https://tiendanewconcret.com/productos/concret-finish/">Ver Concret Finish en la tienda</a> · <a href="/assets/docs/ficha-tcnica-concret-finish-1784567219919.pdf">Ficha técnica (PDF)</a></p></article>
+<article class="nc-static-item"><h2>Concret D</h2><p>Desengrasante de doble acción y baja espuma para grasas y aceites en pisos de hormigón.</p><p>Rendimiento: 300–500 m²/L de concentrado. Presentación: 5, 10 y 20 litros. Aplicación: Manual o con lavasecapisos.</p><p><a href="https://tiendanewconcret.com/productos/concret-d/">Ver Concret D en la tienda</a> · <a href="/assets/docs/ficha-tcnica-concret-d-1784567245888.pdf">Ficha técnica (PDF)</a></p></article>
+<!-- nc-productos:end --></div>
 
   </section>
 
@@ -522,7 +478,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- ══ MODAL ══ -->
 <div class="modal-bg" id="modalBg">
   <div class="modal" id="modal">
-    <button class="modal-close" id="modalClose">
+    <button class="modal-close" id="modalClose" aria-label="Cerrar">
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
     </button>
     <div class="modal-grid">
@@ -550,7 +506,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div id="footer-placeholder"></div>
 
-<script src="../../assets/js/layout.js?v=4.0"></script>
+<script src="../../assets/js/layout.js?v=4.1"></script>
 <script src="../../assets/js/main.js"></script>
 <script src="../../assets/js/nav.js"></script>
 

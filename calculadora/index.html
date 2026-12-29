@@ -21,7 +21,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="description" content="Calculá en segundos los materiales para tu obra de hormigón: fibras, endurecedor, curador, juntas y más. Herramienta técnica gratuita de NewConcret.">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="icon" type="image/x-icon" href="../logos/Favicon.ico">
-<link rel="stylesheet" href="../assets/css/estilo.css?v=43">
+<link rel="stylesheet" href="../assets/css/estilo.css?v=44">
 <link rel="stylesheet" href="../assets/css/nav.css?v=2.0">
 <style>
   /* ══════════════════════════════════════════════════════════
@@ -31,7 +31,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   body { background: var(--nc-black); color: var(--nc-white); font-family: var(--font-b); overflow-x: hidden; }
   body:not(.js-loaded) { cursor: auto !important; }
-  .js-loaded body { cursor: none; }
+  
   @media (pointer: coarse) { #cur, #ring { display: none; } body, body * { cursor: auto !important; } }
   #cur, #ring { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 20000; border-radius: 50%; transform: translate(-50%, -50%); transition: opacity .3s; }
   #cur { width: 6px; height: 6px; background: var(--nc-red); }
@@ -321,16 +321,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div id="cur"></div>
 <div id="ring"></div>
 
-<div id="nav-placeholder"></div>
+<div id="nav-placeholder"><!-- nc-menu:start (auto — scripts/contenido.js) -->
+<noscript><nav aria-label="Menú principal"><a href="/">Inicio</a> <a href="/construccion/">Construcción de pisos de hormigón</a> <a href="/pulido/">Pulido de pisos de hormigón</a> <a href="/reparacion/">Reparación de pisos de hormigón</a> <a href="/mantenimiento/">Mantenimiento de pisos</a> <a href="/proteccion/">Fórmula NC</a> <a href="/productos/">Productos</a> <a href="/calculadora/">Calculadora</a> <a href="/capacitacion/">Capacitaciones</a> <a href="/blog/">Blog</a> <a href="/nosotros/">Nosotros</a> <a href="/contacto/">Contacto</a></nav></noscript>
+<!-- nc-menu:end --></div>
 
 <!-- ═══════════ HERRAMIENTA ═══════════ -->
 <section class="cl-tool" id="calculadora">
   <div class="cl-wrap">
-    <div id="calcApp"></div>
+    <div id="calcApp"><h1 class="cl-mast-h1">Calculadora <span class="red">de materiales</span></h1><p class="cl-mast-p">Elegí la etapa de tu obra, cargá los metros y obtené las cantidades según la ficha técnica de cada producto.</p></div>
   </div>
 </section>
 
-<!-- ═══════════ CTA ═══════════ -->
+<!-- nc-guia:start (auto — scripts/contenido.js) -->
+<section class="nc-guia" aria-labelledby="nc-guia-t"><div class="nc-guia-in">
+<h2 id="nc-guia-t">Qué calcula esta herramienta</h2>
+<p class="nc-guia-res">La calculadora de NewConcret estima cuántos materiales lleva un piso de hormigón a partir de los metros cuadrados. Tiene tres módulos: construcción de piso (nylon, fibras, endurecedor, aditivo de llaneado, curador y juntas), protección con Fórmula NC (Concret Sodium, Lock y Finish) y reparación (Concret Fix y Concret MicroStrong). Es gratuita y no pide registro.</p>
+<h3>Preguntas frecuentes</h3><div class="nc-guia-faq"><div><h4>¿Cuánto rinden los químicos?</h4><p>En densificadores, impermeabilizante y selladores, unos 15 m² por litro sobre hormigón pulido y 10 m² por litro sobre hormigón alisado o poroso.</p></div><div><h4>¿El resultado es exacto?</h4><p>Es orientativo. La cantidad real cambia según la absorción del piso, el método de aplicación y el clima de la obra.</p></div><div><h4>¿Me sirve para pedir presupuesto?</h4><p>Sí. Con el resultado podés escribir por WhatsApp y el equipo ajusta las cantidades a tu obra.</p></div></div>
+<nav class="nc-guia-links" aria-label="Seguir leyendo"><a href="/construccion/materiales/endurecedor-superficial/">Endurecedor superficial</a><a href="/pulido/productos-quimicos/densificadores/">Densificadores</a><a href="/proteccion/">Fórmula NC</a><a href="/reparacion/">Reparación de pisos</a></nav>
+</div></section>
+<!-- nc-guia:end --><!-- ═══════════ CTA ═══════════ -->
 <section class="cl-cta">
   <div class="cl-wrap cl-cta-grid">
     <div class="cl-reveal">
@@ -370,7 +379,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="cl-toast" id="clToast"></div>
 
 <script src="../assets/data/productos.js?v=3.0"></script>
-<script src="../assets/js/layout.js?v=4.0"></script>
+<script src="../assets/js/layout.js?v=4.1"></script>
 <script src="../assets/js/main.js?v=3.0"></script>
 <script src="../assets/js/nav.js?v=3.0"></script>
 
