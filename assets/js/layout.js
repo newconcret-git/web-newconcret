@@ -1,3 +1,9 @@
+/* Dirección de la página de cada producto. Debe coincidir con scripts/productos-paginas.js. */
+window.urlProducto = function (p) {
+  return '/producto/' + String(p.nombre).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') + '/';
+};
+
 /**
  * NEWCONCRET — layout.js
  * Centralized Navigation and Footer System
