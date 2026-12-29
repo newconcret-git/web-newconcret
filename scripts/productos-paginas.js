@@ -81,7 +81,7 @@ ${CABEZA}
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${esc(img)}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../../assets/css/estilo.css?v=45">
+<link rel="stylesheet" href="../../assets/css/estilo.css?v=46">
 <link rel="stylesheet" href="../../assets/css/nav.css?v=2.0">
 <script type="application/ld+json">
 ${JSON.stringify(ld, null, 2).replace(/</g, '\\u003c')}
@@ -116,7 +116,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </main>
 
 <div id="footer-placeholder"></div>
-<script src="../../assets/js/layout.js?v=4.2"></script>
+<script src="../../assets/js/layout.js?v=4.3"></script>
 <script src="../../assets/js/main.js?v=1.2"></script>
 <script src="../../assets/js/nav.js?v=3.0"></script>
 </body>

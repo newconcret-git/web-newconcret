@@ -3784,3 +3784,47 @@ a.pcard-name:hover { text-decoration: underline; text-underline-offset: 4px; }
     .nc-prod-btn { width: 100%; justify-content: center; }
     .nc-prod-rel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* -- PORTADA: que se note que la página sigue --
+   Deja asomar la sección siguiente y descuenta el aviso de cookies (--nc-consent-h, layout.js). */
+#inicio, #inicio-mob { min-height: calc(100svh - var(--nc-consent-h, 0px) - 64px); }
+#inicio { padding-top: 84px; }
+#nosotros { scroll-margin-top: 66px; }
+#inicio .hero-aside { right: 7.5rem; }
+/* Pantallas bajas (notebooks) o con el aviso de cookies: el botón principal tiene que entrar. */
+@media (min-width: 901px) and (max-height: 800px) {
+    #inicio { padding-bottom: 5rem; }
+    #inicio .hero-aside { bottom: 5rem; }
+    #inicio .hero-h1 { font-size: 5.4rem; margin-bottom: 1rem; }
+    #inicio .hero-p { margin-bottom: 1.25rem; max-width: 620px; }
+}
+.scroll-ind { display: none !important; }
+
+/* -- Aviso "Seguí bajando" (lo crea layout.js donde la primera sección ocupa toda la pantalla) -- */
+.nc-bajar { position: fixed; left: 50%; bottom: calc(20px + var(--nc-consent-h, 0px) + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 900; display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; padding: .6rem 1.2rem; background: rgba(10,10,10,.88); border: 1px solid rgba(255,255,255,.55); color: #fff; font-family: var(--font-b); font-size: .95rem; font-weight: 700; line-height: 1; cursor: pointer; transition: opacity .25s, visibility .25s; }
+.nc-bajar:hover { background: var(--nc-red); border-color: var(--nc-red); }
+.nc-bajar svg { animation: ncBajar 1.6s ease-in-out infinite; }
+.nc-bajar.oculto { opacity: 0; visibility: hidden; pointer-events: none; }
+@keyframes ncBajar { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .nc-bajar svg { animation: none; } }
+
+/* -- GRILLA DE PRODUCTOS: sin cajón gris cuando la fila no se completa --
+   El gris era el fondo de la grilla; ahora la línea divisoria la pone cada tarjeta. */
+#productGrid { background: transparent; }
+#productGrid > .pcard { box-shadow: 0 0 0 1.5px var(--nc-steel); }
+@media (min-width: 901px) {
+    /* Un solo producto: tarjeta a todo el ancho, foto a la izquierda y datos a la derecha. */
+    #productGrid:has(> .pcard:only-child) { grid-template-columns: minmax(0, 1fr); }
+    #productGrid > .pcard:only-child { flex-direction: row; }
+    #productGrid > .pcard:only-child .pcard-img-wrap { width: 42%; height: 500px; aspect-ratio: auto; flex: none; }
+    #productGrid > .pcard:only-child .pcard-body { border-top: 0; border-left: 1px solid var(--nc-steel); padding: 3rem 4rem; justify-content: center; }
+    #productGrid > .pcard:only-child .pcard-body > * { width: 100%; max-width: 620px; }
+    #productGrid > .pcard:only-child .pcard-name { font-size: 2.6rem; }
+    #productGrid > .pcard:only-child .pcard-desc { display: block; overflow: visible; font-size: 1.05rem; }
+    #productGrid > .pcard:only-child .pcard-actions { margin-top: 1rem; }
+    /* Dos y cuatro productos: de a dos por fila. */
+    #productGrid:has(> .pcard:nth-child(2):last-child), #productGrid:has(> .pcard:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #productGrid:has(> .pcard:nth-child(2):last-child) .pcard-img-wrap, #productGrid:has(> .pcard:nth-child(4):last-child) .pcard-img-wrap { aspect-ratio: auto; height: 460px; }
+}
+/* Con un solo producto y un solo filtro posible, filtrar y ordenar no sirve. */
+body:has(#productGrid > .pcard:only-child):not(:has(.filter-pills > .pill:nth-child(2))) :is(.filter-bar, .prod-count-bar, .ph-count) { display: none; }

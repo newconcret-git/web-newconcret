@@ -19,7 +19,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <title>Puentes de Adherencia — Químicos Pulido — NewConcret</title>
 <meta name="description" content="Puentes de adherencia para asegurar la correcta unión entre capas de hormigón y recubrimientos técnicos en procesos de pulido y reparación.">
 <link rel="icon" type="image/x-icon" href="../../../logos/Favicon.ico">
-<link rel="stylesheet" href="../../../assets/css/estilo.css?v=45">
+<link rel="stylesheet" href="../../../assets/css/estilo.css?v=46">
 <link rel="stylesheet" href="../../../assets/css/nav.css?v=2.0">
 <style>
   body { background: var(--nc-black); color: var(--nc-white); overflow-x: hidden; }
@@ -351,7 +351,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div id="footer-placeholder"></div>
 
-<script src="../../../assets/js/layout.js?v=4.2"></script>
+<script src="../../../assets/js/layout.js?v=4.3"></script>
 <script src="../../../assets/js/main.js"></script>
 <script src="../../../assets/js/nav.js"></script>
 <script src="../../../assets/data/productos.js"></script>
@@ -386,11 +386,11 @@ function renderCard(p, delay) {
   <div class="pcard reveal in d${delay}" data-id="${p.id}" onclick="location.href='${urlProducto(p)}'">
     <div class="pcard-img-wrap">
       <img class="pcard-img" src="${imgSrc}" alt="${p.nombre}" loading="lazy">
-      <div class="pcard-badge">${p.cat_label || 'Producto'}</div>
+      <div class="pcard-badge">${etiquetaCategoria(p, PAGE_SECCION, PAGE_CATEGORIA)}</div>
       ${badge}
     </div>
     <div class="pcard-body">
-      <div class="pcard-cat">${p.cat_label || 'Categoría'}</div>
+      <div class="pcard-cat">${etiquetaCategoria(p, PAGE_SECCION, PAGE_CATEGORIA)}</div>
       <a class="pcard-name" href="${urlProducto(p)}" onclick="event.stopPropagation()">${p.nombre}</a>
       <div class="pcard-desc">${p.descripcion}</div>
       <div class="pcard-features">${feats}</div>

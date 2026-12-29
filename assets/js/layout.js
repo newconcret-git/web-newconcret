@@ -1,4 +1,11 @@
 /* Dirección de la página de cada producto. Debe coincidir con scripts/productos-paginas.js. */
+window.etiquetaCategoria = function (p, seccion, categoria) {
+  if (p.cat_label) return p.cat_label;
+  var r = (p.rutas || []).find(function (x) { return (x['sección'] || x.seccion) === seccion && (x['categoría'] || x.categoria) === categoria && (x['subcategoría'] || x.subcategoria); });
+  var s = r ? (r['subcategoría'] || r.subcategoria) : categoria;
+  s = s.replace(/-/g, ' ').replace('panos', 'paños').replace('quimicos', 'químicos');
+  return s.charAt(0).toUpperCase() + s.slice(1);
+};
 window.urlProducto = function (p) {
   return '/producto/' + String(p.nombre).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') + '/';
@@ -1210,4 +1217,44 @@ window.urlProducto = function (p) {
         ncBoot();
     }
 
+})();
+
+
+/* ── Aviso "Seguí bajando" ──────────────────────────────────────────────────
+   Si la primera sección llena la pantalla, nada indica que la página sigue.
+   Aparece solo en ese caso y se va apenas el visitante baja. */
+(function () {
+  function primera() {
+    return Array.prototype.find.call(document.querySelectorAll('body > section, body > header, body > div, main > section, main > header'), function (e) {
+      var r = e.getBoundingClientRect();
+      return r.height > innerHeight * .5 && r.width > innerWidth * .8 && getComputedStyle(e).position !== 'fixed';
+    });
+  }
+  function iniciar() {
+    if (document.querySelector('.nc-bajar')) return;
+    var s = primera(); if (!s) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'nc-bajar oculto';
+    b.innerHTML = 'Seguí bajando <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v11M3.5 8.5L8 13l4.5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    function haceFalta() {
+      if (scrollY > 40 || document.documentElement.scrollHeight < innerHeight * 1.6) return false;
+      // Lo que tapa el aviso de cookies no cuenta como pantalla visible.
+      var aviso = document.getElementById('nc-consent');
+      var visible = innerHeight - (aviso ? aviso.offsetHeight : 0);
+      var fin = s.getBoundingClientRect().bottom + scrollY;
+      return visible > 480 && fin > visible * .85 && fin < innerHeight * 1.18;
+    }
+    function actualizar() { b.classList.toggle('oculto', !haceFalta()); }
+    b.addEventListener('click', function () {
+      var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      scrollTo({ top: s.getBoundingClientRect().bottom + scrollY - 66, behavior: quieto ? 'auto' : 'smooth' });
+    });
+    document.body.appendChild(b);
+    actualizar();
+    addEventListener('scroll', actualizar, { passive: true });
+    addEventListener('resize', actualizar);
+    document.addEventListener('click', function () { setTimeout(actualizar, 60); });
+  }
+  if (document.readyState === 'complete') setTimeout(iniciar, 300);
+  else addEventListener('load', function () { setTimeout(iniciar, 300); });
 })();

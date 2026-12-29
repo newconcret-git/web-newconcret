@@ -18,7 +18,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Paños Diamantados | NewConcret</title>
 <meta name="description" content="Paños diamantados de alto rendimiento para el mantenimiento de pisos.">
-<link rel="stylesheet" href="../../../assets/css/estilo.css?v=45">
+<link rel="stylesheet" href="../../../assets/css/estilo.css?v=46">
 <link rel="stylesheet" href="../../../assets/css/nav.css?v=2.0">
 <style>
   /* ── DESIGN TOKENS ── */
@@ -399,15 +399,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="ph-eyebrow">
         <span class="ph-eyebrow-line"></span>
-        <span class="ph-eyebrow-tx">Construcción / Materiales</span>
+        <span class="ph-eyebrow-tx">Pulido / Insumos</span>
       </div>
       <h1 class="ph-title">PAÑOS<br>DIAMANTADOS</h1>
-      <p class="ph-desc">Productos para reforzar, proteger y mejorar el desempeño del hormigón en pisos industriales.</p>
+      <p class="ph-desc">Paños, pads y discos para el pulido fino y el lustre de pisos de hormigón.</p>
     </div>
   </div>
   <div class="ph-count">
     <b id="total-count">0</b>
-    materiales disponibles
+    productos disponibles
   </div>
 </div>
 
@@ -438,7 +438,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- ══ PRODUCTS ══ -->
 <section class="products-section">
   <div class="prod-count-bar">
-    <span class="prod-count-tx">Mostrando <b id="showing-count">7</b> materiales de construcción</span>
+    <span class="prod-count-tx">Mostrando <b id="showing-count">7</b> insumos de pulido</span>
   </div>
 
   <div class="grid-wrap" id="productGrid"><!-- nc-productos:start (auto — scripts/contenido.js) -->
@@ -502,7 +502,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div id="footer-placeholder"></div>
 
-<script src="../../../assets/js/layout.js?v=4.2"></script>
+<script src="../../../assets/js/layout.js?v=4.3"></script>
 <script src="../../../assets/js/main.js"></script>
 <script src="../../../assets/js/nav.js"></script>
 
@@ -517,9 +517,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 /* ──────────────────────────────────────
    1. DATA ADAPTER
 ────────────────────────────────────── */
-const PAGE_SECCION      = 'construccion';
-const PAGE_CATEGORIA    = 'materiales';
-const PAGE_SUBCATEGORIA = null;
+const PAGE_SECCION      = 'pulido';
+const PAGE_CATEGORIA    = 'insumos';
+const PAGE_SUBCATEGORIA = 'panos-diamantados';
 const ROOT              = '../../../';
 
 const ALL_PRODUCTS = typeof productos !== 'undefined' ? productos : [];
@@ -545,15 +545,15 @@ function renderCard(p, delay) {
   if (!rawCat && p.rutas) {
       // Prioritize route with subcategory for this category
       const route = p.rutas.find(r => 
-        (r.sección === 'construccion' || r.seccion === 'construccion') && 
-        (r.categoría === 'materiales' || r.categoria === 'materiales') && 
+        (r.sección === 'pulido' || r.seccion === 'pulido') && 
+        (r.categoría === 'insumos' || r.categoria === 'insumos') && 
         (r.subcategoría || r.subcategoria)
       );
       if (route) {
           rawCat = route.subcategoría || route.subcategoria;
       } else {
           // Fallback to first construction route
-          const fallback = p.rutas.find(r => (r.sección === 'construccion' || r.seccion === 'construccion'));
+          const fallback = p.rutas.find(r => (r.sección === 'pulido' || r.seccion === 'pulido'));
           if (fallback) rawCat = fallback.subcategoría || fallback.subcategoria || fallback.categoría || fallback.categoria;
       }
   }
