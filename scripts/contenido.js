@@ -10,6 +10,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const GUIAS = require('./contenido-categorias');
 const { SECTIONS } = require('./seo-config');
+const { urlDe } = require('./productos-paginas');
 const ROOT = path.join(__dirname, '..');
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -32,10 +33,10 @@ const bajo = (lista, ruta) => {
 
 function itemHtml(p) {
   const specs = (p.specs || []).map(s => `${esc(s.clave)}: ${esc(s.valor)}`).join('. ');
-  const l = [];
+  const l = [`<a href="${urlDe(p)}">Ver características</a>`];
   if (p.storeUrl && !/\.pdf$/i.test(p.storeUrl)) l.push(`<a href="${esc(p.storeUrl)}">Ver ${esc(p.nombre)} en la tienda</a>`);
   if (p.pdfUrl) l.push(`<a href="${esc(p.pdfUrl)}">Ficha técnica (PDF)</a>`);
-  return `<article class="nc-static-item"><h2>${esc(p.nombre)}</h2><p>${esc(p.descripcion)}</p>${specs ? `<p>${specs}.</p>` : ''}${l.length ? `<p>${l.join(' · ')}</p>` : ''}</article>`;
+  return `<article class="nc-static-item"><h2><a href="${urlDe(p)}">${esc(p.nombre)}</a></h2><p>${esc(p.descripcion)}</p>${specs ? `<p>${specs}.</p>` : ''}${l.length ? `<p>${l.join(' · ')}</p>` : ''}</article>`;
 }
 
 function guiaHtml(g) {

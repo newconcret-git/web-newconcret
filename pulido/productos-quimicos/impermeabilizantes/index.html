@@ -19,7 +19,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <title>Impermeabilizante para pisos de hormigón | NewConcret</title>
 <meta name="description" content="Impermeabilizante que repele agua y aceite sin formar película ni cambiar el color del piso. Rendimiento, tiempos y forma de aplicación.">
 <link rel="icon" type="image/x-icon" href="../../../logos/Favicon.ico">
-<link rel="stylesheet" href="../../../assets/css/estilo.css?v=44">
+<link rel="stylesheet" href="../../../assets/css/estilo.css?v=45">
 <link rel="stylesheet" href="../../../assets/css/nav.css?v=2.0">
 <style>
   body { background: var(--nc-black); color: var(--nc-white); overflow-x: hidden; }
@@ -215,7 +215,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "@type": "ListItem",
           "position": 1,
           "name": "Concret Lock",
-          "url": "https://tiendanewconcret.com/productos/concret-lock1/",
+          "url": "https://newconcret.com/producto/concret-lock/",
           "image": "https://newconcret.com/assets/img/productos/lock-5l-1778606821609.webp",
           "description": "Hidrorrepelente de alta penetración que impermeabiliza superficies porosas sin alterar su aspecto."
         }
@@ -301,7 +301,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="prod-count-tx">Mostrando <b id="showing-count">0</b> productos en esta categoría</span>
   </div>
   <div class="grid-wrap" id="productGrid"><!-- nc-productos:start (auto — scripts/contenido.js) -->
-<article class="nc-static-item"><h2>Concret Lock</h2><p>Hidrorrepelente de alta penetración que impermeabiliza superficies porosas sin alterar su aspecto.</p><p>Efecto: Impermeabilización invisible. Aplicación: Pulverizador, rodillo o pincel. Uso: Ladrillos, lajas, piedras y mampostería. Presentación: 5, 10 y 20 litros.</p><p><a href="https://tiendanewconcret.com/productos/concret-lock1/">Ver Concret Lock en la tienda</a> · <a href="/assets/docs/ficha-tcnica---new-concret---concret-lock-1778606837774.pdf">Ficha técnica (PDF)</a></p></article>
+<article class="nc-static-item"><h2><a href="/producto/concret-lock/">Concret Lock</a></h2><p>Hidrorrepelente de alta penetración que impermeabiliza superficies porosas sin alterar su aspecto.</p><p>Efecto: Impermeabilización invisible. Aplicación: Pulverizador, rodillo o pincel. Uso: Ladrillos, lajas, piedras y mampostería. Presentación: 5, 10 y 20 litros.</p><p><a href="/producto/concret-lock/">Ver características</a> · <a href="https://tiendanewconcret.com/productos/concret-lock1/">Ver Concret Lock en la tienda</a> · <a href="/assets/docs/ficha-tcnica---new-concret---concret-lock-1778606837774.pdf">Ficha técnica (PDF)</a></p></article>
 <!-- nc-productos:end --></div>
 </section>
 
@@ -359,7 +359,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div id="footer-placeholder"></div>
 
-<script src="../../../assets/js/layout.js?v=4.1"></script>
+<script src="../../../assets/js/layout.js?v=4.2"></script>
 <script src="../../../assets/js/main.js"></script>
 <script src="../../../assets/js/nav.js"></script>
 <script src="../../../assets/data/productos.js"></script>
@@ -391,7 +391,7 @@ function renderCard(p, delay) {
   const shop = p.storeUrl && !p.storeUrl.toLowerCase().endsWith('.pdf') ? p.storeUrl : '';
 
   return `
-  <div class="pcard reveal in d${delay}" data-id="${p.id}" onclick="openModal('${p.id}')">
+  <div class="pcard reveal in d${delay}" data-id="${p.id}" onclick="location.href='${urlProducto(p)}'">
     <div class="pcard-img-wrap">
       <img class="pcard-img" src="${imgSrc}" alt="${p.nombre}" loading="lazy">
       <div class="pcard-badge">${p.cat_label || 'Producto'}</div>
@@ -399,11 +399,11 @@ function renderCard(p, delay) {
     </div>
     <div class="pcard-body">
       <div class="pcard-cat">${p.cat_label || 'Categoría'}</div>
-      <div class="pcard-name">${p.nombre}</div>
+      <a class="pcard-name" href="${urlProducto(p)}" onclick="event.stopPropagation()">${p.nombre}</a>
       <div class="pcard-desc">${p.descripcion}</div>
       <div class="pcard-features">${feats}</div>
       <div class="pcard-actions">
-        <button class="btn-ver">Ver más ${iconSVG('arrow')}</button>
+        <a class="btn-ver" href="${urlProducto(p)}" onclick="event.stopPropagation()">Ver más ${iconSVG('arrow')}</a>
         ${pdf
           ? `<a href="${fixUrl(pdf)}" download class="btn-ft" onclick="event.stopPropagation()">Ficha técnica ${iconSVG('down')}</a>`
           : `<a href="https://wa.me/5492342464082" target="_blank" class="btn-ft" onclick="event.stopPropagation()">Consultar</a>`

@@ -18,7 +18,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mortero Cementicio | Materiales | NewConcret</title>
 <meta name="description" content="Morteros técnicos de reparación y nivelación para pisos industriales de hormigón. Alta resistencia y rápida puesta en servicio.">
-<link rel="stylesheet" href="../../../assets/css/estilo.css?v=44">
+<link rel="stylesheet" href="../../../assets/css/estilo.css?v=45">
 <link rel="stylesheet" href="../../../assets/css/nav.css?v=2.0">
 <style>
   /* ── DESIGN TOKENS ── */
@@ -354,7 +354,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "@type": "ListItem",
           "position": 1,
           "name": "Concret MicroStrong",
-          "url": "https://tiendanewconcret.com/productos/concret-microstrong/",
+          "url": "https://newconcret.com/producto/concret-microstrong/",
           "image": "https://newconcret.com/assets/img/productos/concretmicrostrong.webp",
           "description": "Mortero cementicio modificado con polímeros para reparar y nivelar hormigón; se pule sin desgranarse."
         }
@@ -450,7 +450,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 
   <div class="grid-wrap" id="productGrid"><!-- nc-productos:start (auto — scripts/contenido.js) -->
-<article class="nc-static-item"><h2>Concret MicroStrong</h2><p>Mortero cementicio modificado con polímeros para reparar y nivelar hormigón; se pule sin desgranarse.</p><p>Consumo: 1,9–2,1 kg/m² por mm de espesor. Presentación: Bolsa de 10 kg. Ventaja: Pulible sin desgranarse.</p><p><a href="https://tiendanewconcret.com/productos/concret-microstrong/">Ver Concret MicroStrong en la tienda</a> · <a href="/assets/docs/ficha-tcnica-concret-microstrong-1778591010565.pdf">Ficha técnica (PDF)</a></p></article>
+<article class="nc-static-item"><h2><a href="/producto/concret-microstrong/">Concret MicroStrong</a></h2><p>Mortero cementicio modificado con polímeros para reparar y nivelar hormigón; se pule sin desgranarse.</p><p>Consumo: 1,9–2,1 kg/m² por mm de espesor. Presentación: Bolsa de 10 kg. Ventaja: Pulible sin desgranarse.</p><p><a href="/producto/concret-microstrong/">Ver características</a> · <a href="https://tiendanewconcret.com/productos/concret-microstrong/">Ver Concret MicroStrong en la tienda</a> · <a href="/assets/docs/ficha-tcnica-concret-microstrong-1778591010565.pdf">Ficha técnica (PDF)</a></p></article>
 <!-- nc-productos:end --></div>
 
   </section>
@@ -507,7 +507,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div id="footer-placeholder"></div>
 
-<script src="../../../assets/js/layout.js?v=4.1"></script>
+<script src="../../../assets/js/layout.js?v=4.2"></script>
 <script src="../../../assets/js/main.js"></script>
 <script src="../../../assets/js/nav.js"></script>
 
@@ -573,7 +573,7 @@ function renderCard(p, delay) {
   const pdf  = p.pdfUrl;
 
   return `
-  <div class="pcard reveal in d${delay}" data-id="${p.id}" onclick="openModal('${p.id}')">
+  <div class="pcard reveal in d${delay}" data-id="${p.id}" onclick="location.href='${urlProducto(p)}'">
     <div class="pcard-img-wrap">
       <img class="pcard-img" src="${imgSrc}" alt="${p.nombre}" loading="lazy">
       <div class="pcard-img-ov"></div>
@@ -583,13 +583,11 @@ function renderCard(p, delay) {
     </div>
     <div class="pcard-body">
       <div class="pcard-cat">${catLabel}</div>
-      <div class="pcard-name">${p.nombre}</div>
+      <a class="pcard-name" href="${urlProducto(p)}" onclick="event.stopPropagation()">${p.nombre}</a>
       <div class="pcard-desc">${p.descripcion}</div>
       <div class="pcard-features">${feats}</div>
       <div class="pcard-actions">
-        <button class="btn-ver">
-          Ver más ${iconSVG('arrow')}
-        </button>
+        <a class="btn-ver" href="${urlProducto(p)}" onclick="event.stopPropagation()">Ver más ${iconSVG('arrow')}</a>
         ${pdf
           ? `<a href="${pdf}" target="_blank" rel="noopener" class="btn-ft" onclick="event.stopPropagation()">Ficha técnica ${iconSVG('down')}</a>`
           : `<a href="https://wa.me/5492342464082" target="_blank" rel="noopener" class="btn-ft" onclick="event.stopPropagation()">Consultar</a>`

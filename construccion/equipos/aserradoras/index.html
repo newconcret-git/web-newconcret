@@ -18,7 +18,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aserradoras de piso | NewConcret</title>
 <meta name="description" content="Aserradoras profesionales para corte de hormigón y pavimentos industriales. Equipos de precisión para juntas y demolición controlada. NewConcret, Buenos Aires.">
-<link rel="stylesheet" href="../../../assets/css/estilo.css?v=44">
+<link rel="stylesheet" href="../../../assets/css/estilo.css?v=45">
 <link rel="stylesheet" href="../../../assets/css/nav.css?v=2.0">
 <style>
   /* ── DESIGN TOKENS ── */
@@ -359,6 +359,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "@type": "ListItem",
           "position": 1,
           "name": "Aserradora CTE436",
+          "url": "https://newconcret.com/producto/aserradora-cte436/",
           "image": "https://newconcret.com/assets/img/productos/aserradora-1-1779377279250.webp",
           "description": "Aserradora para corte de juntas en pisos de hormigón, con motor trifásico de 5,5 HP, guía láser y aspiración de polvo integrada."
         }
@@ -462,7 +463,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 
   <div class="grid-wrap" id="productGrid"><!-- nc-productos:start (auto — scripts/contenido.js) -->
-<article class="nc-static-item"><h2>Aserradora CTE436</h2><p>Aserradora para corte de juntas en pisos de hormigón, con motor trifásico de 5,5 HP, guía láser y aspiración de polvo integrada.</p><p>Potencia de corte: 5,5 HP. Profundidad máx. de corte: 65 mm. Voltaje: 380V trifásico.</p><p><a href="/assets/docs/corta-juntas-2-1779377320986.pdf">Ficha técnica (PDF)</a></p></article>
+<article class="nc-static-item"><h2><a href="/producto/aserradora-cte436/">Aserradora CTE436</a></h2><p>Aserradora para corte de juntas en pisos de hormigón, con motor trifásico de 5,5 HP, guía láser y aspiración de polvo integrada.</p><p>Potencia de corte: 5,5 HP. Profundidad máx. de corte: 65 mm. Voltaje: 380V trifásico.</p><p><a href="/producto/aserradora-cte436/">Ver características</a> · <a href="/assets/docs/corta-juntas-2-1779377320986.pdf">Ficha técnica (PDF)</a></p></article>
 <!-- nc-productos:end --></div>
 </section>
 
@@ -518,7 +519,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div id="footer-placeholder"></div>
 
-<script src="../../../assets/js/layout.js?v=4.1"></script>
+<script src="../../../assets/js/layout.js?v=4.2"></script>
 <script src="../../../assets/js/main.js"></script>
 <script src="../../../assets/js/nav.js"></script>
 
@@ -580,7 +581,7 @@ function renderCard(p, delay) {
   const pdf  = p.pdfUrl;
 
   return `
-  <div class="pcard reveal in d${delay}" data-id="${p.id}" onclick="openModal('${p.id}')">
+  <div class="pcard reveal in d${delay}" data-id="${p.id}" onclick="location.href='${urlProducto(p)}'">
     <div class="pcard-img-wrap">
       <img class="pcard-img" src="${imgSrc}" alt="${p.nombre}" loading="lazy">
       <div class="pcard-img-ov"></div>
@@ -590,13 +591,11 @@ function renderCard(p, delay) {
     </div>
     <div class="pcard-body">
       <div class="pcard-cat">${catLabel}</div>
-      <div class="pcard-name">${p.nombre}</div>
+      <a class="pcard-name" href="${urlProducto(p)}" onclick="event.stopPropagation()">${p.nombre}</a>
       <div class="pcard-desc">${p.descripcion}</div>
       <div class="pcard-features">${feats}</div>
       <div class="pcard-actions">
-        <button class="btn-ver">
-          Ver más ${iconSVG('arrow')}
-        </button>
+        <a class="btn-ver" href="${urlProducto(p)}" onclick="event.stopPropagation()">Ver más ${iconSVG('arrow')}</a>
         ${pdf
           ? `<a href="${pdf}" download class="btn-ft" onclick="event.stopPropagation()">Ficha técnica ${iconSVG('down')}</a>`
           : `<a href="https://wa.me/5492342464082" target="_blank" rel="noopener" class="btn-ft" onclick="event.stopPropagation()" style="flex:1;">Consultar</a>`

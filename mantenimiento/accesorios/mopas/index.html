@@ -18,7 +18,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mopas y Pulverizadores | Accesorios | NewConcret</title>
 <meta name="description" content="Mopas de microfibra y pulverizadores para aplicación de productos.">
-<link rel="stylesheet" href="../../../assets/css/estilo.css?v=44">
+<link rel="stylesheet" href="../../../assets/css/estilo.css?v=45">
 <link rel="stylesheet" href="../../../assets/css/nav.css?v=2.0">
 <style>
   /* ── DESIGN TOKENS ── */
@@ -262,7 +262,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "@type": "ListItem",
           "position": 1,
           "name": "Mopa y Cabo extensible",
-          "url": "https://tiendanewconcret.com/productos/aplicador-para-pisos/",
+          "url": "https://newconcret.com/producto/mopa-y-cabo-extensible/",
           "image": "https://newconcret.com/assets/img/productos/kit-mopa-2-1779285095682.webp",
           "description": "Aplicador con cabo extensible y mopa de microfibra para extender densificadores y selladores de forma uniforme."
         },
@@ -270,7 +270,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "@type": "ListItem",
           "position": 2,
           "name": "Pulverizador",
-          "url": "https://tiendanewconcret.com/productos/pulverizador/",
+          "url": "https://newconcret.com/producto/pulverizador/",
           "image": "https://newconcret.com/assets/img/productos/pulverizador-2-1779285159180.webp",
           "description": "Pulverizador a presión de 10 litros con lanza de acero inoxidable y boquilla regulable."
         }
@@ -353,8 +353,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 
   <div class="grid-wrap" id="productGrid"><!-- nc-productos:start (auto — scripts/contenido.js) -->
-<article class="nc-static-item"><h2>Mopa y Cabo extensible</h2><p>Aplicador con cabo extensible y mopa de microfibra para extender densificadores y selladores de forma uniforme.</p><p>Ancho útil: 60 cm. Cabo extensible: 1,2 a 2,5 m. Fijación: Velcro de alta adherencia.</p><p><a href="https://tiendanewconcret.com/productos/aplicador-para-pisos/">Ver Mopa y Cabo extensible en la tienda</a> · <a href="/assets/docs/aplicador-1784567004869.pdf">Ficha técnica (PDF)</a></p></article>
-<article class="nc-static-item"><h2>Pulverizador</h2><p>Pulverizador a presión de 10 litros con lanza de acero inoxidable y boquilla regulable.</p><p>Capacidad: 10 litros. Lanza: Acero inoxidable. Boquilla: Regulable (chorro / niebla).</p><p><a href="https://tiendanewconcret.com/productos/pulverizador/">Ver Pulverizador en la tienda</a> · <a href="/assets/docs/pulverizador-1784567014987.pdf">Ficha técnica (PDF)</a></p></article>
+<article class="nc-static-item"><h2><a href="/producto/mopa-y-cabo-extensible/">Mopa y Cabo extensible</a></h2><p>Aplicador con cabo extensible y mopa de microfibra para extender densificadores y selladores de forma uniforme.</p><p>Ancho útil: 60 cm. Cabo extensible: 1,2 a 2,5 m. Fijación: Velcro de alta adherencia.</p><p><a href="/producto/mopa-y-cabo-extensible/">Ver características</a> · <a href="https://tiendanewconcret.com/productos/aplicador-para-pisos/">Ver Mopa y Cabo extensible en la tienda</a> · <a href="/assets/docs/aplicador-1784567004869.pdf">Ficha técnica (PDF)</a></p></article>
+<article class="nc-static-item"><h2><a href="/producto/pulverizador/">Pulverizador</a></h2><p>Pulverizador a presión de 10 litros con lanza de acero inoxidable y boquilla regulable.</p><p>Capacidad: 10 litros. Lanza: Acero inoxidable. Boquilla: Regulable (chorro / niebla).</p><p><a href="/producto/pulverizador/">Ver características</a> · <a href="https://tiendanewconcret.com/productos/pulverizador/">Ver Pulverizador en la tienda</a> · <a href="/assets/docs/pulverizador-1784567014987.pdf">Ficha técnica (PDF)</a></p></article>
 <!-- nc-productos:end --></div>
 </section>
 
@@ -410,7 +410,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div id="footer-placeholder"></div>
 
-<script src="../../../assets/js/layout.js?v=4.1"></script>
+<script src="../../../assets/js/layout.js?v=4.2"></script>
 <script src="../../../assets/js/main.js"></script>
 <script src="../../../assets/js/nav.js"></script>
 
@@ -473,7 +473,7 @@ function renderCard(p, delay) {
   const pdf  = p.pdfUrl;
 
   return `
-  <div class="pcard reveal in d${delay}" data-id="${p.id}" onclick="openModal('${p.id}')">
+  <div class="pcard reveal in d${delay}" data-id="${p.id}" onclick="location.href='${urlProducto(p)}'">
     <div class="pcard-img-wrap">
       <img class="pcard-img" src="${imgSrc}" alt="${p.nombre}" loading="lazy">
       <div class="pcard-img-ov"></div>
@@ -483,13 +483,11 @@ function renderCard(p, delay) {
     </div>
     <div class="pcard-body">
       <div class="pcard-cat">${catLabel}</div>
-      <div class="pcard-name">${p.nombre}</div>
+      <a class="pcard-name" href="${urlProducto(p)}" onclick="event.stopPropagation()">${p.nombre}</a>
       <div class="pcard-desc">${p.descripcion}</div>
       <div class="pcard-features">${feats}</div>
       <div class="pcard-actions">
-        <button class="btn-ver">
-          Ver más ${iconSVG('arrow')}
-        </button>
+        <a class="btn-ver" href="${urlProducto(p)}" onclick="event.stopPropagation()">Ver más ${iconSVG('arrow')}</a>
         ${pdf
           ? `<a href="${ROOT + pdf.replace(/^\//, '')}" target="_blank" rel="noopener" class="btn-ft" onclick="event.stopPropagation()">Ficha técnica ${iconSVG('down')}</a>`
           : `<a href="https://wa.me/5492342464082" target="_blank" rel="noopener" class="btn-ft" onclick="event.stopPropagation()">Consultar</a>`

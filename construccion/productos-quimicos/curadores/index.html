@@ -18,7 +18,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Curadores de membrana para hormigón | Newconcret</title>
 <meta name="description" content="Curadores de membrana acrílica para control de evaporación en hormigón fresco. NewConcret.">
-<link rel="stylesheet" href="../../../assets/css/estilo.css?v=44">
+<link rel="stylesheet" href="../../../assets/css/estilo.css?v=45">
 <link rel="stylesheet" href="../../../assets/css/nav.css?v=2.0">
 <style>
   /* ── DESIGN TOKENS ── */
@@ -344,7 +344,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "@type": "ListItem",
           "position": 1,
           "name": "Concret Scudo",
-          "url": "https://tiendanewconcret.com/productos/concret-scudo/",
+          "url": "https://newconcret.com/producto/concret-scudo/",
           "image": "https://newconcret.com/assets/img/productos/scudo-5-1777920808015.webp",
           "description": "Curador de membrana listo para usar que forma una película flexible y evita la evaporación brusca del agua."
         }
@@ -440,7 +440,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 
   <div class="grid-wrap" id="productGrid"><!-- nc-productos:start (auto — scripts/contenido.js) -->
-<article class="nc-static-item"><h2>Concret Scudo</h2><p>Curador de membrana listo para usar que forma una película flexible y evita la evaporación brusca del agua.</p><p>Presentación: 5, 10 y 20 litros. Rendimiento: 5 a 8 m² por litro. Aplicación: Por pulverización sobre hormigón fresco.</p><p><a href="https://tiendanewconcret.com/productos/concret-scudo/">Ver Concret Scudo en la tienda</a> · <a href="/assets/docs/ficha-tcnica---new-concret---concret-scudo-1777920816257.pdf">Ficha técnica (PDF)</a></p></article>
+<article class="nc-static-item"><h2><a href="/producto/concret-scudo/">Concret Scudo</a></h2><p>Curador de membrana listo para usar que forma una película flexible y evita la evaporación brusca del agua.</p><p>Presentación: 5, 10 y 20 litros. Rendimiento: 5 a 8 m² por litro. Aplicación: Por pulverización sobre hormigón fresco.</p><p><a href="/producto/concret-scudo/">Ver características</a> · <a href="https://tiendanewconcret.com/productos/concret-scudo/">Ver Concret Scudo en la tienda</a> · <a href="/assets/docs/ficha-tcnica---new-concret---concret-scudo-1777920816257.pdf">Ficha técnica (PDF)</a></p></article>
 <!-- nc-productos:end --></div>
 
   </section>
@@ -497,7 +497,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div id="footer-placeholder"></div>
 
-<script src="../../../assets/js/layout.js?v=4.1"></script>
+<script src="../../../assets/js/layout.js?v=4.2"></script>
 <script src="../../../assets/js/main.js"></script>
 <script src="../../../assets/js/nav.js"></script>
 
@@ -567,7 +567,7 @@ function renderCard(p, delay) {
   const pdf  = p.pdfUrl;
 
   return `
-  <div class="pcard reveal in d${delay}" data-id="${p.id}" onclick="openModal('${p.id}')">
+  <div class="pcard reveal in d${delay}" data-id="${p.id}" onclick="location.href='${urlProducto(p)}'">
     <div class="pcard-img-wrap">
       <img class="pcard-img" src="${imgSrc}" alt="${p.nombre}" loading="lazy">
       <div class="pcard-img-ov"></div>
@@ -577,13 +577,11 @@ function renderCard(p, delay) {
     </div>
     <div class="pcard-body">
       <div class="pcard-cat">${catLabel}</div>
-      <div class="pcard-name">${p.nombre}</div>
+      <a class="pcard-name" href="${urlProducto(p)}" onclick="event.stopPropagation()">${p.nombre}</a>
       <div class="pcard-desc">${p.descripcion}</div>
       <div class="pcard-features">${feats}</div>
       <div class="pcard-actions">
-        <button class="btn-ver">
-          Ver más ${iconSVG('arrow')}
-        </button>
+        <a class="btn-ver" href="${urlProducto(p)}" onclick="event.stopPropagation()">Ver más ${iconSVG('arrow')}</a>
         ${shop 
           ? `<a href="${shop}" target="_blank" rel="noopener" class="btn-ft" onclick="event.stopPropagation()" style="flex:1;">Ver en tienda</a>`
           : (pdf 

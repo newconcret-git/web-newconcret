@@ -19,7 +19,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <title>Puntas para Martillo | Insumos Reparación | NewConcret</title>
 <meta name="description" content="Puntas y herramientas para martillo neumático y eléctrico, diseñadas para demolición técnica y reparación de hormigón. NewConcret.">
 <link rel="icon" type="image/x-icon" href="../../../logos/Favicon.ico">
-<link rel="stylesheet" href="../../../assets/css/estilo.css?v=44">
+<link rel="stylesheet" href="../../../assets/css/estilo.css?v=45">
 <link rel="stylesheet" href="../../../assets/css/nav.css?v=2.0">
 <style>
   body { background: var(--nc-black); color: var(--nc-white); }
@@ -246,6 +246,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "@type": "ListItem",
           "position": 1,
           "name": "Punta SDS Plus",
+          "url": "https://newconcret.com/producto/punta-sds-plus/",
           "image": "https://newconcret.com/assets/img/productos/punta-sds-plus.webp",
           "description": "Demolición puntual y apertura inicial"
         },
@@ -253,6 +254,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "@type": "ListItem",
           "position": 2,
           "name": "Pala Angosta SDS Plus",
+          "url": "https://newconcret.com/producto/pala-angosta-sds-plus/",
           "image": "https://newconcret.com/assets/img/productos/pala-angosta-sds-plus.webp",
           "description": "Canaletas y ranuras"
         },
@@ -260,6 +262,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "@type": "ListItem",
           "position": 3,
           "name": "Pala Ancha SDS Plus",
+          "url": "https://newconcret.com/producto/pala-ancha-sds-plus/",
           "image": "https://newconcret.com/assets/img/productos/pala-ancha-sds-plus.webp",
           "description": "Remoción de revestimientos"
         }
@@ -336,9 +339,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="prod-count-tx">Mostrando <b id="showing-count">0</b> productos</span>
   </div>
   <div class="grid-wrap" id="productGrid"><!-- nc-productos:start (auto — scripts/contenido.js) -->
-<article class="nc-static-item"><h2>Punta SDS Plus</h2><p>Demolición puntual y apertura inicial</p><p>Tipo: Punta cónica. Sistema: SDS Plus. Material: Acero templado. Aplicacion: Hormigón y mampostería.</p></article>
-<article class="nc-static-item"><h2>Pala Angosta SDS Plus</h2><p>Canaletas y ranuras</p><p>Tipo: Cincel plano angosto. Sistema: SDS Plus. Material: Acero templado. Aplicacion: Hormigón y ladrillo.</p></article>
-<article class="nc-static-item"><h2>Pala Ancha SDS Plus</h2><p>Remoción de revestimientos</p><p>Tipo: Cincel plano ancho. Sistema: SDS Plus. Material: Acero templado. Aplicacion: Hormigón y cerámicos.</p></article>
+<article class="nc-static-item"><h2><a href="/producto/punta-sds-plus/">Punta SDS Plus</a></h2><p>Demolición puntual y apertura inicial</p><p>Tipo: Punta cónica. Sistema: SDS Plus. Material: Acero templado. Aplicacion: Hormigón y mampostería.</p><p><a href="/producto/punta-sds-plus/">Ver características</a></p></article>
+<article class="nc-static-item"><h2><a href="/producto/pala-angosta-sds-plus/">Pala Angosta SDS Plus</a></h2><p>Canaletas y ranuras</p><p>Tipo: Cincel plano angosto. Sistema: SDS Plus. Material: Acero templado. Aplicacion: Hormigón y ladrillo.</p><p><a href="/producto/pala-angosta-sds-plus/">Ver características</a></p></article>
+<article class="nc-static-item"><h2><a href="/producto/pala-ancha-sds-plus/">Pala Ancha SDS Plus</a></h2><p>Remoción de revestimientos</p><p>Tipo: Cincel plano ancho. Sistema: SDS Plus. Material: Acero templado. Aplicacion: Hormigón y cerámicos.</p><p><a href="/producto/pala-ancha-sds-plus/">Ver características</a></p></article>
 <!-- nc-productos:end --></div>
 </section>
 
@@ -394,7 +397,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div id="footer-placeholder"></div>
 
-<script src="../../../assets/js/layout.js?v=4.1"></script>
+<script src="../../../assets/js/layout.js?v=4.2"></script>
 <script src="../../../assets/js/main.js"></script>
 <script src="../../../assets/js/nav.js"></script>
 <script src="../../../assets/data/productos.js"></script>
@@ -443,7 +446,7 @@ function renderCard(p, delay) {
   const pdf  = p.pdfUrl;
 
   return `
-  <div class="pcard reveal in d${delay}" data-id="${p.id}" onclick="openModal('${p.id}')">
+  <div class="pcard reveal in d${delay}" data-id="${p.id}" onclick="location.href='${urlProducto(p)}'">
     <div class="pcard-img-wrap">
       <img class="pcard-img" src="${imgSrc}" alt="${p.nombre}" loading="lazy">
       <div class="pcard-img-ov"></div>
@@ -453,13 +456,11 @@ function renderCard(p, delay) {
     </div>
     <div class="pcard-body">
       <div class="pcard-cat">${catLabel}</div>
-      <div class="pcard-name">${p.nombre}</div>
+      <a class="pcard-name" href="${urlProducto(p)}" onclick="event.stopPropagation()">${p.nombre}</a>
       <div class="pcard-desc">${p.descripcion}</div>
       <div class="pcard-features">${feats}</div>
       <div class="pcard-actions">
-        <button class="btn-ver">
-          Ver más ${iconSVG('arrow')}
-        </button>
+        <a class="btn-ver" href="${urlProducto(p)}" onclick="event.stopPropagation()">Ver más ${iconSVG('arrow')}</a>
         ${pdf
           ? `<a href="${pdf}" target="_blank" rel="noopener" class="btn-ft" onclick="event.stopPropagation()">${iconSVG('down')} Ficha técnica</a>`
           : `<a href="https://wa.me/5492342464082" target="_blank" rel="noopener" class="btn-ft" onclick="event.stopPropagation()">Consultar</a>`

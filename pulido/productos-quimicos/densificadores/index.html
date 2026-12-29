@@ -19,7 +19,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <title>Densificadores de hormigón de litio y sodio | NewConcret</title>
 <meta name="description" content="Densificador de litio o de sodio para pisos de hormigón: diferencias, rendimiento por m², forma de aplicación y preguntas frecuentes.">
 <link rel="icon" type="image/x-icon" href="../../../logos/Favicon.ico">
-<link rel="stylesheet" href="../../../assets/css/estilo.css?v=44">
+<link rel="stylesheet" href="../../../assets/css/estilo.css?v=45">
 <link rel="stylesheet" href="../../../assets/css/nav.css?v=2.0">
 <style>
   body { background: var(--nc-black); color: var(--nc-white); overflow-x: hidden; }
@@ -215,7 +215,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "@type": "ListItem",
           "position": 1,
           "name": "Concret Sodium",
-          "url": "https://tiendanewconcret.com/productos/concret-sodium/",
+          "url": "https://newconcret.com/producto/concret-sodium/",
           "image": "https://newconcret.com/assets/img/productos/sodium-5-l-1778605845082.webp",
           "description": "Densificador de silicatos de sodio que sella, endurece y deja el hormigón a prueba de agua."
         },
@@ -223,7 +223,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "@type": "ListItem",
           "position": 2,
           "name": "Concret Litium",
-          "url": "https://tiendanewconcret.com/productos/concret-litium/",
+          "url": "https://newconcret.com/producto/concret-litium/",
           "image": "https://newconcret.com/assets/img/productos/litium-5l-1778606771146.webp",
           "description": "Densificador líquido de litio que penetra el hormigón, reduce su porosidad y lo endurece sin formar película."
         }
@@ -309,8 +309,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="prod-count-tx">Mostrando <b id="showing-count">0</b> productos en esta categoría</span>
   </div>
   <div class="grid-wrap" id="productGrid"><!-- nc-productos:start (auto — scripts/contenido.js) -->
-<article class="nc-static-item"><h2>Concret Sodium</h2><p>Densificador de silicatos de sodio que sella, endurece y deja el hormigón a prueba de agua.</p><p>Presentación: 5, 10 y 20 litros. Efecto: Densificador y endurecedor. Aplicación: En pisos de hormigón.</p><p><a href="https://tiendanewconcret.com/productos/concret-sodium/">Ver Concret Sodium en la tienda</a> · <a href="/assets/docs/ficha-tcnica-concret-sodium-1784567193545.pdf">Ficha técnica (PDF)</a></p></article>
-<article class="nc-static-item"><h2>Concret Litium</h2><p>Densificador líquido de litio que penetra el hormigón, reduce su porosidad y lo endurece sin formar película.</p><p>Base: Nanotecnología de litio. Efecto: Densificador y endurecedor. Ventaja: No forma película ni altera el color. Presentación: 5, 10 y 20 litros.</p><p><a href="https://tiendanewconcret.com/productos/concret-litium/">Ver Concret Litium en la tienda</a> · <a href="/assets/docs/ficha-tcnica-concret-litium-1784567228412.pdf">Ficha técnica (PDF)</a></p></article>
+<article class="nc-static-item"><h2><a href="/producto/concret-sodium/">Concret Sodium</a></h2><p>Densificador de silicatos de sodio que sella, endurece y deja el hormigón a prueba de agua.</p><p>Presentación: 5, 10 y 20 litros. Efecto: Densificador y endurecedor. Aplicación: En pisos de hormigón.</p><p><a href="/producto/concret-sodium/">Ver características</a> · <a href="https://tiendanewconcret.com/productos/concret-sodium/">Ver Concret Sodium en la tienda</a> · <a href="/assets/docs/ficha-tcnica-concret-sodium-1784567193545.pdf">Ficha técnica (PDF)</a></p></article>
+<article class="nc-static-item"><h2><a href="/producto/concret-litium/">Concret Litium</a></h2><p>Densificador líquido de litio que penetra el hormigón, reduce su porosidad y lo endurece sin formar película.</p><p>Base: Nanotecnología de litio. Efecto: Densificador y endurecedor. Ventaja: No forma película ni altera el color. Presentación: 5, 10 y 20 litros.</p><p><a href="/producto/concret-litium/">Ver características</a> · <a href="https://tiendanewconcret.com/productos/concret-litium/">Ver Concret Litium en la tienda</a> · <a href="/assets/docs/ficha-tcnica-concret-litium-1784567228412.pdf">Ficha técnica (PDF)</a></p></article>
 <!-- nc-productos:end --></div>
 </section>
 
@@ -378,7 +378,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div id="footer-placeholder"></div>
 
-<script src="../../../assets/js/layout.js?v=4.1"></script>
+<script src="../../../assets/js/layout.js?v=4.2"></script>
 <script src="../../../assets/js/main.js"></script>
 <script src="../../../assets/js/nav.js"></script>
 <script src="../../../assets/data/productos.js"></script>
@@ -410,7 +410,7 @@ function renderCard(p, delay) {
   const shop = p.storeUrl && !p.storeUrl.toLowerCase().endsWith('.pdf') ? p.storeUrl : '';
 
   return `
-  <div class="pcard reveal in d${delay}" data-id="${p.id}" onclick="openModal('${p.id}')">
+  <div class="pcard reveal in d${delay}" data-id="${p.id}" onclick="location.href='${urlProducto(p)}'">
     <div class="pcard-img-wrap">
       <img class="pcard-img" src="${imgSrc}" alt="${p.nombre}" loading="lazy">
       <div class="pcard-badge">${p.cat_label || 'Producto'}</div>
@@ -418,11 +418,11 @@ function renderCard(p, delay) {
     </div>
     <div class="pcard-body">
       <div class="pcard-cat">${p.cat_label || 'Categoría'}</div>
-      <div class="pcard-name">${p.nombre}</div>
+      <a class="pcard-name" href="${urlProducto(p)}" onclick="event.stopPropagation()">${p.nombre}</a>
       <div class="pcard-desc">${p.descripcion}</div>
       <div class="pcard-features">${feats}</div>
       <div class="pcard-actions">
-        <button class="btn-ver">Ver más ${iconSVG('arrow')}</button>
+        <a class="btn-ver" href="${urlProducto(p)}" onclick="event.stopPropagation()">Ver más ${iconSVG('arrow')}</a>
         ${pdf
           ? `<a href="${fixUrl(pdf)}" download class="btn-ft" onclick="event.stopPropagation()">Ficha técnica ${iconSVG('down')}</a>`
           : `<a href="https://wa.me/5492342464082" target="_blank" class="btn-ft" onclick="event.stopPropagation()">Consultar</a>`

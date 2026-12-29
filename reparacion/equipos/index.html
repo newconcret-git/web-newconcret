@@ -19,7 +19,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <title>Equipos para reparación de pisos | NewConcret</title>
 <meta name="description" content="Escarificadoras y equipos de alta performance para la reparación y preparación de superficies de hormigón. NewConcret.">
 <link rel="icon" type="image/x-icon" href="../../logos/Favicon.ico">
-<link rel="stylesheet" href="../../assets/css/estilo.css?v=44">
+<link rel="stylesheet" href="../../assets/css/estilo.css?v=45">
 <link rel="stylesheet" href="../../assets/css/nav.css?v=2.0">
 <style>
   body { background: var(--nc-black); color: var(--nc-white); }
@@ -240,7 +240,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "@type": "ListItem",
           "position": 1,
           "name": "Jackson 10",
-          "url": "https://tiendanewconcret.com/productos/jackson-101/",
+          "url": "https://newconcret.com/producto/jackson-10/",
           "image": "https://newconcret.com/assets/img/productos/jackson-10-1777921631842.webp",
           "description": "Escarificadora para quitar recubrimientos y marcas de hormigón y asfalto, dejando la superficie apta para pulir."
         },
@@ -248,7 +248,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "@type": "ListItem",
           "position": 2,
           "name": "Jackson 15",
-          "url": "https://tiendanewconcret.com/productos/jackson-151/",
+          "url": "https://newconcret.com/producto/jackson-15/",
           "image": "https://newconcret.com/assets/img/productos/jackson-15-1777921639477.webp",
           "description": "Escarificadora con desplazamiento automático para nivelar y quitar recubrimientos en hormigón y asfalto."
         }
@@ -327,8 +327,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="prod-count-tx">Mostrando <b id="showing-count">0</b> equipos</span>
   </div>
   <div class="grid-wrap" id="productGrid"><!-- nc-productos:start (auto — scripts/contenido.js) -->
-<article class="nc-static-item"><h2>Jackson 10</h2><p>Escarificadora para quitar recubrimientos y marcas de hormigón y asfalto, dejando la superficie apta para pulir.</p><p>Motor: 10 HP – 380 V. Ancho de trabajo: 300 mm. Profundidad de trabajo: 1 a 7 mm.</p><p><a href="https://tiendanewconcret.com/productos/jackson-101/">Ver Jackson 10 en la tienda</a></p></article>
-<article class="nc-static-item"><h2>Jackson 15</h2><p>Escarificadora con desplazamiento automático para nivelar y quitar recubrimientos en hormigón y asfalto.</p><p>Motor: 15 HP – 380 V. Ancho de trabajo: 300 mm. Profundidad de trabajo: 1 a 30 mm.</p><p><a href="https://tiendanewconcret.com/productos/jackson-151/">Ver Jackson 15 en la tienda</a></p></article>
+<article class="nc-static-item"><h2><a href="/producto/jackson-10/">Jackson 10</a></h2><p>Escarificadora para quitar recubrimientos y marcas de hormigón y asfalto, dejando la superficie apta para pulir.</p><p>Motor: 10 HP – 380 V. Ancho de trabajo: 300 mm. Profundidad de trabajo: 1 a 7 mm.</p><p><a href="/producto/jackson-10/">Ver características</a> · <a href="https://tiendanewconcret.com/productos/jackson-101/">Ver Jackson 10 en la tienda</a></p></article>
+<article class="nc-static-item"><h2><a href="/producto/jackson-15/">Jackson 15</a></h2><p>Escarificadora con desplazamiento automático para nivelar y quitar recubrimientos en hormigón y asfalto.</p><p>Motor: 15 HP – 380 V. Ancho de trabajo: 300 mm. Profundidad de trabajo: 1 a 30 mm.</p><p><a href="/producto/jackson-15/">Ver características</a> · <a href="https://tiendanewconcret.com/productos/jackson-151/">Ver Jackson 15 en la tienda</a></p></article>
 <!-- nc-productos:end --></div>
 </section>
 
@@ -384,7 +384,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div id="footer-placeholder"></div>
 
-<script src="../../assets/js/layout.js?v=4.1"></script>
+<script src="../../assets/js/layout.js?v=4.2"></script>
 <script src="../../assets/js/main.js"></script>
 <script src="../../assets/js/nav.js"></script>
 <script src="../../assets/data/productos.js"></script>
@@ -433,7 +433,7 @@ function renderCard(p, delay) {
   const pdf  = p.pdfUrl;
 
   return `
-  <div class="pcard reveal in d${delay}" data-id="${p.id}" onclick="openModal('${p.id}')">
+  <div class="pcard reveal in d${delay}" data-id="${p.id}" onclick="location.href='${urlProducto(p)}'">
     <div class="pcard-img-wrap">
       <img class="pcard-img" src="${imgSrc}" alt="${p.nombre}" loading="lazy">
       <div class="pcard-img-ov"></div>
@@ -443,13 +443,11 @@ function renderCard(p, delay) {
     </div>
     <div class="pcard-body">
       <div class="pcard-cat">${catLabel}</div>
-      <div class="pcard-name">${p.nombre}</div>
+      <a class="pcard-name" href="${urlProducto(p)}" onclick="event.stopPropagation()">${p.nombre}</a>
       <div class="pcard-desc">${p.descripcion}</div>
       <div class="pcard-features">${feats}</div>
       <div class="pcard-actions">
-        <button class="btn-ver">
-          Ver más ${iconSVG('arrow')}
-        </button>
+        <a class="btn-ver" href="${urlProducto(p)}" onclick="event.stopPropagation()">Ver más ${iconSVG('arrow')}</a>
         ${pdf
           ? `<a href="${pdf}" target="_blank" rel="noopener" class="btn-ft" onclick="event.stopPropagation()">${iconSVG('down')} Ficha técnica</a>`
           : `<a href="https://wa.me/5492342464082" target="_blank" rel="noopener" class="btn-ft" onclick="event.stopPropagation()">Consultar</a>`

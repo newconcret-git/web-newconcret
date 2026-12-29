@@ -935,7 +935,7 @@ ${GTM_HEAD}
 <meta name="description" content="${p.metaDesc}">
 <title>${p.title}</title>
 <link rel="icon" type="image/x-icon" href="${p.root}logos/Favicon.ico">
-<link rel="stylesheet" href="${p.root}assets/css/estilo.css?v=44">
+<link rel="stylesheet" href="${p.root}assets/css/estilo.css?v=45">
 <link rel="stylesheet" href="${p.root}assets/css/nav.css?v=2.0">
 <style>
 ${CSS}
@@ -994,7 +994,7 @@ ${GTM_BODY}
 ${MODAL}
 
 <div id="footer-placeholder"></div>
-<script src="${p.root}assets/js/layout.js?v=4.1"><\/script>
+<script src="${p.root}assets/js/layout.js?v=4.2"><\/script>
 <script src="${p.root}assets/data/productos.js?v=3.0"><\/script>
 <script>
 const PAGE_SECCION      = '${p.seccion}';

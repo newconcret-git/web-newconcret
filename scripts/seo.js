@@ -21,6 +21,7 @@ const path = require('path');
 const vm   = require('vm');
 const { DOMAIN, ORG, SITE, DEFAULT_OG_IMAGE, SECTIONS, label } = require('./seo-config');
 
+const { urlDe } = require('./productos-paginas');
 const ROOT    = path.join(__dirname, '..');
 const DRY     = process.argv.includes('--dry-run');
 const SECTION_KEYS = Object.keys(SECTIONS);
@@ -60,6 +61,7 @@ function listPages() {
       if (e.isDirectory()) {
         if (/^(node_modules|\.git|\.claude|_img_originals|admin|2|scripts)$/.test(e.name)) continue;
         if (rel === 'assets/fonts') continue;
+        if (rel === 'producto') continue;             // lo maneja productos-paginas.js
         if (rel === 'sistema-newconcret') continue;   // landing top-level con SEO propio; NO la subpágina de mantenimiento
         walk(full);
       } else if (e.name.endsWith('.html')) {
@@ -174,7 +176,7 @@ function itemListNode(products, name) {
       '@type': 'ListItem',
       position: i + 1,
       name: p.nombre,
-      url: p.storeUrl && !/\.pdf$/i.test(p.storeUrl) ? p.storeUrl : undefined,
+      url: DOMAIN + urlDe(p),
       image: p.imagen ? abs(p.imagen) : undefined,
       description: p.descripcion || undefined
     }))
@@ -323,8 +325,10 @@ function buildSitemap(pages) {
       }
     }
   })(path.join(ROOT, 'blog'));
+  const { catalogo, slug } = require('./productos-paginas');
+  const productPages = catalogo().map(p => `producto/${slug(p.nombre)}/index.html`);
 
-  const all = [...new Set([...pages, ...blogPages])].sort();
+  const all = [...new Set([...pages, ...blogPages, ...productPages])].sort();
   // lastmod: se conserva la fecha publicada salvo en las páginas que cambiaron (la fecha del
   // archivo no sirve: git la pone en "hoy" para todas al clonar o desplegar).
   const hoy = new Date().toISOString().slice(0, 10);

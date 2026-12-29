@@ -301,6 +301,11 @@ app.post('/api/save-productos', requireAuth, (req, res) => {
     ].join('\n');
 
     fs.writeFileSync(filePath, content, 'utf8');
+    // Regenerar las páginas de producto y los listados estáticos.
+    try {
+      require('./scripts/productos-paginas').run();
+      require('./scripts/contenido').run();
+    } catch (e) { console.error('[SAVE] No se pudieron regenerar las páginas:', e.message); }
     console.log('[SAVE] productos.js actualizado —', productos.length, 'productos');
     res.json({ ok: true, count: productos.length });
   } catch (err) {
